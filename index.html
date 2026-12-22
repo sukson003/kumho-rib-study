@@ -363,7 +363,7 @@ function jprobe(k){
  wallOverview(k);
  jindex=k;
  $('angle1').className=cornerMode?'':'on';$('angle2').className=cornerMode?'on':'';
- $('cornerDesc').textContent='A·B 이음부 최대 단차 (예시)　'+jf(currentJ.gaps[k])+' mm';
+ $('cornerDesc').textContent='A·B 이음부 최대 단차　'+jf(currentJ.gaps[k])+' mm';
  const delta=currentJ.A[k]-currentJ.B[k],side=(Math.abs(delta)<.0005?jfree.A[k]-jfree.B[k]:delta)<0?-1:1;
  [jfree,currentJ].forEach((p,i)=>{
  let av=p.A[k],bv=p.B[k],gap=p.gaps[k],id='ed'+i;
