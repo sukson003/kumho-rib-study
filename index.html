@@ -2,101 +2,37 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1550px;padding:16px;background:#f4f6f5;color:#172f33;font:15px/1.55 "Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #bbcaca;padding-bottom:14px;color:#036052;font-weight:bold}h1{letter-spacing:-1.5px;margin:22px 0 3px;font-size:clamp(25px,4vw,36px)}p{margin:6px 0 16px;color:#506469}small{font-size:13px;color:#526568}button,input{font:inherit;border:1px solid #cbd8d6;background:white;border-radius:7px;color:inherit;padding:7px 14px}button{cursor:pointer}button:hover{border-color:teal}button.on{background:#005e50;color:white}nav{justify-content:flex-start;gap:5px}section,article{background:white;border:1px solid #dbe4e2;border-radius:13px;padding:19px;margin-top:16px}main{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{min-width:0}canvas{width:100%;display:block}strong{font-size:20px}b{color:#005c52}.scale{background:linear-gradient(90deg,#203f98,#11a7df,#29c7a4,#ffdd4a,#fd8129,#ce2c34);height:9px;border-radius:4px;margin:6px 0}.legend{width:245px}aside{background:#e0efeb;padding:14px 18px;border-radius:9px;margin-top:14px}.tab{overflow:auto}table{width:100%;text-align:right;white-space:nowrap;border-collapse:collapse;font-size:14px}td,th{padding:10px 8px;border-bottom:1px solid #e5ebea}th{font-weight:500;color:#4a6266}tr.sel{background:#e6f4f0;font-weight:bold}input{width:116px}summary{cursor:pointer;font-weight:bold}details{margin:20px 0}footer{font-size:13px;color:#546467}a{color:#006352}@media(max-width:760px){body{padding:14px}main{display:block}article,section{padding:12px}nav button{padding:6px 11px}}@media print{body{padding:0}button,nav{display:none}section,article{break-inside:avoid}*{print-color-adjust:exact}}
 .pair{display:grid;grid-template-columns:49% 51%;align-items:center}.orbit{touch-action:none;cursor:grab;border-radius:10px;background:linear-gradient(#f5f8f8,#e5eeef);outline-offset:2px}.orbit:active{cursor:grabbing}.pair figure{margin:10px 0;text-align:center}.pair figcaption{font-size:13px;color:#476061;margin-top:6px}.plate{overflow:hidden}.plate canvas{width:147%;margin-left:-47%}.tools{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.tools button{font-size:13px}.tools small{margin-right:auto}
-h1{font-size:clamp(21px,2.2vw,31px);margin:12px 0 15px}article{padding:13px;margin-top:10px}.tools{margin-top:6px}.pair figure{margin:6px 0}.pair{grid-template-columns:50% 50%}.orbit{max-height:62vh;object-fit:contain}header{padding-bottom:8px}@media(max-width:760px){body{padding:10px}.orbit{max-height:none}}
-#warp{border-top:3px solid #006052}.wg{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:16px;align-items:center}.wg figure{margin:0;text-align:center;background:#f5f8f8;padding:12px;border-radius:10px}.wg canvas{height:320px;object-fit:contain}.wg figcaption{font-weight:600;font-size:14px}.wg input{min-width:0;width:100%;padding:7px;text-align:center;font-size:15px}.wg input[type=range]{padding:0;accent-color:#006052}.wg button{padding:5px 9px;font-size:13px}.wg .btns{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}.wgrid{display:grid;grid-template-columns:36px repeat(3,minmax(0,1fr));align-items:center;gap:4px;font-size:13px;text-align:center}.wbar{height:10px;border-radius:6px;background:linear-gradient(90deg,#15368a,#25a6db,#eaf2eb,#f6ab45,#bd2729)}#warp .legend{width:min(100%,310px)}#warp p{font-size:14px;margin:8px 0 14px}#wstat{padding:9px;background:#e6f3ef;border-radius:6px;margin:10px 0;font-size:14px}#w3{touch-action:pan-y;cursor:grab}@media(max-width:900px){.wg{grid-template-columns:1fr 1fr;gap:6px}.wg>div{grid-column:1/-1}.wg canvas{height:auto}.wg figure{padding:4px}.wg figcaption{font-size:12px}}
-#warp .wg{grid-template-columns:1fr 1fr;margin:10px 0}#warp .wg figure{padding:9px;min-width:0}#warp .duo{display:flex;align-items:center}#warp .duo canvas{width:50%;height:auto;min-width:0;touch-action:pan-y}#warp .duo canvas:last-child{cursor:grab}#warp .row{margin:8px 0}#warp .wgrid input{min-width:0;width:100%;text-align:center}#warp button{font-size:14px;padding:6px 10px}#warp .wgrid{max-width:470px;margin:10px auto}#warp .bar{display:inline-block;height:8px;background:#138372;border-radius:3px}#warp .barbg{display:inline-block;text-align:left;background:#dce5e4;width:100px;height:8px;line-height:0;border-radius:3px;margin-right:10px}#warp th,#warp td{padding:7px}#warp input[type=range]{padding:0;accent-color:#006052}#warp [hidden]{display:none}#warn{color:#804611;background:#fff5df;border-radius:6px;padding:10px}#warp .wg figcaption{font-size:15px}#warp .wbuttons{display:flex;flex-wrap:wrap;gap:5px}#warp .duo{position:relative}#warp .missing canvas{visibility:hidden}#warp .missing:after{content:'9점 변위 입력 대기';position:absolute;width:100%;top:45%}@media(max-width:700px){#warp .wg{grid-template-columns:1fr}#warp .barbg{width:42px}}
-#joint{border-top:3px solid #006052}#joint p{margin:8px 0;font-size:14px}#joint .jdraw{max-width:100%;display:block;margin:10px auto 0}#joint .jchip{display:inline-block;background:#e6f3ef;padding:5px 10px;border-radius:5px;color:#00584b;font-size:14px}#joint .jrows{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}#joint .jrows>div{background:#f6f8f7;padding:14px;border-radius:7px;min-width:0}#joint .jrows small{display:block}#joint .jalert{color:#825019;background:#fff5de;padding:10px;border-radius:6px}@media(max-width:760px){#joint .jrows{grid-template-columns:1fr}}
-#joint .jj{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}#joint .jj>div{background:#f4f8f7;border-radius:12px;min-width:0;padding:13px;text-align:center}.jj svg{display:block;width:100%;max-height:390px;margin:auto}.jset{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.jset button,#jt button{font-size:14px;padding:5px 9px}#jc{background:#e3f0ed;padding:12px;border-radius:8px}.jctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.jctrl input{flex:1;min-width:115px;accent-color:#006052;padding:0}.jctrl button{padding:4px 10px}.je{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.je input{display:block;width:100%;padding:6px}.je label{font-size:13px}#joint .legend{width:250px}.jread{font-size:14px;line-height:1.8}#jt tr.sel{background:#daeee9}#joint .jd{color:#6c491a;background:#fff6df;padding:10px;border-radius:6px}#joint h2{font-size:20px;margin:20px 0 6px}@media(max-width:740px){#joint .jj{grid-template-columns:1fr}.je{grid-template-columns:1fr 1fr}}
-#joint .jj>div{background:linear-gradient(160deg,#fff,#f0f4f2);border:1px solid #dae3df;padding:14px 8px}#joint .jj svg{max-height:440px;font-family:"Malgun Gothic",sans-serif}#joint .jread{padding:8px 0;border-top:1px solid #dbe4df}#cornerDesc{font-size:15px}#joint .jread strong{font-size:16px}
-.jg{margin:14px 0 8px;padding:13px 18px;background:#eff6f4;border-radius:10px}
-#joint .jg #jremain{font-size:clamp(14px,1.4vw,19px)}.gapTrack{margin:0 7%;background:#dce6e4;border-radius:3px;height:8px;overflow:hidden}.gapTrack>div{height:100%;background:#087562}#js0 .gapTrack>div{background:#7b8c91}.gapTicks{display:flex;justify-content:space-between;margin:2px 7%;font-size:11px;color:#47615c}
-header, #joint ~ section, #joint ~ footer, #joint > :not(.focusRow,.jj,.jg,.modelNote), #joint .jj>div:first-child{display:none!important}
-#joint .jj{grid-template-columns:minmax(0,1fr)}
-#joint .jj svg{max-height:clamp(350px,54vh,700px)}
-#joint #js1{max-width:1000px;margin:auto}
-#joint #ja{font-size:clamp(18px,1.65vw,26px)}
-#joint #cornerDesc{font-size:clamp(16px,1.5vw,22px)}
-#joint .modelNote{display:block;text-align:center;color:#506963}
-#joint .jg{margin:12px 0 8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:10px 0;background:transparent}
-main figcaption[hidden]{display:none!important}#joint .jj{grid-template-columns:minmax(0,36fr) minmax(0,64fr)}
-#joint .overview{display:flex;flex-direction:column;justify-content:space-between}
-#joint .overview b{font-size:clamp(16px,1.5vw,22px)}
-#joint #peakLabel{font-size:14px;color:#a73b16}
-#joint #wallOverview svg{max-height:clamp(340px,55vh,660px)}
-@media(max-width:680px){#joint .jj{grid-template-columns:1fr}#joint #wallOverview svg{max-height:265px}}
-#joint .modelNote,#joint .jread{display:none!important}
-#realAB{width:100%;height:clamp(330px,54vh,700px);object-fit:contain;touch-action:none;cursor:grab;margin:auto;display:block}
-.t34{display:flex;justify-content:center;align-items:center;gap:12px;font-size:14px;color:#30504b}.t34 input{width:48%;accent-color:#006052}
-@media(max-width:680px){#realAB{height:320px}}
-#gapDiff{margin:12px 7% 0;border-top:1px solid #d6e3df;padding-top:10px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:#495f5b;font-variant-numeric:tabular-nums}#gapDiff b{color:#006052;font-size:15px}#gapDiff b.more{color:#a44417}</style>
+h1{font-size:clamp(21px,2.2vw,31px);margin:12px 0 15px}article{padding:13px;margin-top:10px}.tools{margin-top:6px}.pair figure{margin:6px 0}.pair{grid-template-columns:50% 50%}.orbit{max-height:62vh;object-fit:contain}header{padding-bottom:8px}@media(max-width:760px){body{padding:10px}.orbit{max-height:none}} 
+body{max-width:1380px}h1{margin-top:2px}.orbit{max-height:46vh}#tabs{margin:14px 0}.panel{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;border-block:1px solid #d5e1dc;padding:10px 0}.panel label{font-weight:bold}.panel select{color:#005e50;background:white;border:1px solid #becfca;border-radius:6px;padding:7px;font:inherit}.panel .legend{margin-left:auto}.panel small{display:block}.mass{border-top:1px solid #dce6e3;margin-top:12px;padding-top:10px}.bar{display:grid;grid-template-columns:90px 1fr 72px;align-items:center;font-size:13px;margin:6px 0}.bar i{background:#eaf0ee;border-radius:4px}.bar em{display:block;background:#087a69;height:9px;border-radius:4px}.bar b{text-align:right}.note{color:#964119;font-weight:600}aside{margin-top:14px}aside p{margin:6px 0 0;color:#334843}details p{line-height:1.75}details{padding:0 3px}.plate figcaption{font-size:14px;color:#20536b}#all{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}#all button{padding:8px 2px;font-size:14px}#all small{display:block;color:inherit}#all .on{background:#005e50}#all .bad:not(.on){background:#fff4e9;color:#933b14}#all .on.bad{background:#9b441a}
+@media(max-width:960px){.panel .legend{margin-left:0}#all{grid-template-columns:repeat(4,1fr)}.row{gap:6px}strong{font-size:17px}.row span{font-size:14px}}@media(max-width:480px){.panel .legend{width:100%}#tabs button{font-size:14px}.mass .row{font-size:14px}#all button{font-size:12px}.bar{grid-template-columns:84px 1fr 65px}}
+</style>
 <h1>조립벽체 자중계산(가로 부재)</h1>
-<div class="row"><nav id="tabs"></nav><div class="legend"><small>합판의 면외 변위 (mm) · 공통 척도</small><div class="scale"></div><div class="row"><small>0</small><small>0.07</small><small>0.14</small><small>0.21</small></div></div></div>
+<nav id="tabs"></nav>
+<div class="panel"><label>전면 누름 압력　<select id="q" onchange="pressure=+this.value;setWidth(width)"><option value="50">50 Pa</option><option value="100" selected>100 Pa</option><option value="150">150 Pa</option></select></label><div id="total"></div><div class="legend"><small>하지 합판 휨 (mm) · 공통 척도</small><div class="scale"></div><div class="row" id="ticks"></div></div></div>
 <div class="tools"><small>왼쪽 벽체를 드래그하면 두 모델이 함께 회전합니다.</small><button onclick="view(-19,29)">기본 시점</button><button onclick="view(0,0)">정면</button><button onclick="view(-18,75)">위에서 보기</button><button id="flat" onclick="flatMode=!flatMode;redraw()">전개도</button></div><main><article id="ref"></article><article id="alt"></article></main>
-<section id="joint">
-<div class="row"><strong>A·B 모듈 암·수 연결부</strong><span class="jchip">목공본드 도포 후 타카 고정 · 계획 조건</span></div>
-<div class="jrows"><div><b>연결재 결합 단면 · mm</b>
-<svg class="jdraw" viewBox="0 -24 460 199" role="img" aria-label="수돌기 폭 23, 물림 깊이 12인 암수 맞춤 단면">
-<path fill="#dfbf90" stroke="#825932" d="M74 143V90H178V37H282V90H386V143Z"/>
-<path fill="#bedfd7" stroke="#136050" d="M74 37V-16H386V90H282V37H178V90H74Z" transform="translate(0 0)"/>
-<path stroke="#006054" stroke-width="3" fill="none" d="M74 90H178V37H282V90H386"/>
-<g font-size="14" text-anchor="middle" fill="#153735"><text x="230" y="24">BJ01 암홈</text><text x="230" y="125">AJ01 수돌기</text><text x="230" y="61">폭 23</text><text x="230" y="165">연결재 폭 70</text><text x="425" y="70">12</text></g>
-<path stroke="#284b47" fill="none" d="M391 37H415M391 90H415M405 37V90M181 73H279M181 69V77M279 69V77"/>
-</svg><small>Rev.33 DT-01 기준 · 각 24 × 70 × 2,400 mm · 공칭 유격 0 mm</small></div>
-<div><b id="jname"></b><div id="jplot"></div><small id="jlevels"></small></div></div>
-<p id="jcompare"></p>
-<h2>A·B 마감 이음부 · 3D 모서리 확대</h2>
-<p class="jd">비교용 시뮬레이션 · 초기 변위와 결합 강성은 예시값입니다. 실제 계절 변형과 허용 내력은 미검증 상태입니다.</p>
-<div class="row"><div class="jset" id="jn"></div><div class="legend"><div class="wbar"></div><div class="row"><small id="jminus"></small><small>기준 0</small><small id="jplus"></small></div></div></div>
-<div class="jset"><button onclick="jpreset(0)">반대 방향 뒤틀림</button><button onclick="jpreset(1)">같은 방향 돌출</button><button onclick="jpreset(2)">A만 변형</button><button onclick="jpreset(3)">결합 효과 끄기</button></div>
-<details id="jp"><summary>결합 전 변위와 결합 강성 조절</summary><p>설치 기준면에서 앞으로 나오면 +, 뒤로 들어가면 −입니다. A와 B의 접합 가장자리가 따로 있을 때의 변위를 입력합니다.</p>
-<div class="je" id="ji"></div><p>연속 결합은 암·수 맞춤과 본드의 합산 효과, 지점 결합은 각 가로재 높이의 추가 고정 효과입니다. 수치를 올리면 상대 움직임에 대한 저항이 커집니다. 두 항을 0으로 두면 결합 전 상태입니다.</p></details>
-<p id="jinputs"></p>
-<div id="jc" aria-live="polite"></div>
-<div class="row focusRow"><b id="cornerDesc"></b><div class="jset"><button id="angle1" onclick="changeCorner(0)">모서리 확대</button><button id="angle2" onclick="changeCorner(1)">위에서 보기</button></div></div>
-<div class="jj"><div><b>결합 전 · 자유 변형</b><div id="js0"></div><div class="jread" id="jr0"></div></div><div class="overview"><b>곡선·직선 접합부 전체도</b><canvas id="realAB" width="750" height="1100" aria-label="Rev.34 A·B 조립벽체, 드래그로 회전"></canvas><label class="t34">마감 투명도 <input id="trans34" type="range" min="0" max="100" value="65"></label></div><div><b id="ja"></b><div id="js1"></div><div id="gapDiff" aria-live="polite"></div><div class="jread" id="jr1"></div></div></div>
-<div class="jg">
-<nav id="jointTabs" aria-label="가로재 수량"></nav><strong id="jremain" aria-live="polite"></strong></div>
-<small class="modelNote" hidden>단차는 모든 수량에서 같은 비율로 확대했습니다. 수치는 예시 변위와 결합 강성으로 계산한 비교값입니다.</small>
-<div class="tab"><table id="jt"><thead><tr><th>가로재</th><th>최대 간격</th><th>결합 전 최대 단차</th><th>결합 후 최대 단차</th><th>발생 높이 예시</th><th>최대 전면 돌출</th><th>9줄 대비 단차 증감</th><th>중앙 받침</th></tr></thead><tbody id="jlist"></tbody></table></div>
-<small>단위 mm · 최대 단차와 최대 돌출은 서로 다른 높이에서 발생할 수 있습니다. 여러 지점이 같으면 한 곳만 표시합니다.</small>
-<details><summary>계산 원리와 적용 범위</summary>
-<p>두 모듈의 이음선 가장자리를 동일한 선형 탄성 지지 조건의 세로 부재로 단순화했습니다. 하단·중앙·상단 자유 변위를 2차식으로 잇고, 결합 후 두 변위의 평균은 동일하게 유지합니다. 상대 변위 g는 자유 상대 변위 g₀에 대해 아래 에너지 합을 최소화합니다.</p>
-<p>∫[(g−g₀)² + ℓ⁴(g″−g₀″)² + r g²] dz + s Σ g(zᵢ)²</p>
-<p>r은 상대변위 복원 강성에 대한 연속 결합 강성비, s는 한 고정점의 강성을 단위 길이당 복원 강성으로 나눈 환산 길이, ℓ은 가장자리 휨에 따른 변형 전달 길이입니다. 초기값 1, 300 mm, 150 mm는 시험값이 아닙니다. 10 mm 간격으로 나누고 가로재 중심에서 보간합니다. 다섯 안은 동일한 자유 변위에 대해 고정 위치와 개수만 바꿉니다.</p>
-<p>단차는 같은 높이의 |A−B|, 돌출은 기준면에서 A 또는 B가 앞으로 나온 양입니다. 이음선과 떨어진 벽면, 습도에 따른 실제 재료 변형, 회전·이탈·압괴·접착 박리 및 핀 파괴는 계산하지 않습니다. 검증하려면 동일한 온습도 변화에서 단독 및 조립 목업의 높이별 변위와 접합부 하중–변위 시험값이 필요합니다.</p></details>
-<p>양 모듈의 가로재 높이가 일치한다고 가정하고 가로재 중심마다 고정 높이를 한 곳씩 잡았습니다. 기존 9줄에는 걸레받이 보강도 포함합니다. 각 위치의 타카 발수와 방향은 미정입니다.</p>
-<details><summary>사진 기반 타카 추정과 확인 사항</summary><p>사진 속 평행한 두 다리를 근거로 목재용 ㄷ자 스테이플을 가정했습니다. <a href="https://www.jitool.com/kr/sub/products/prod.asp?idx=142&mode=view&s_align=0" target="_blank" rel="noopener">제일타카 4단위 20GA</a> 중 422형(다리 길이 22 mm)을 비교용 후보로 표시합니다. 사진으로는 실제 핀 길이와 규격을 확인할 수 없습니다.</p><p>24 mm 두께 전체를 통과해야 하는 방향이라면 22 mm 핀은 상대 부재에 닿지 않습니다. 실제 단면에서 타입 방향과 상대재 박힘 깊이, 모서리 파손 여부를 확인해야 합니다.</p></details>
-<p class="jalert">이음선 단차 계산은 아래 단일 모듈의 대각선 뒤틀림 예시와 별개입니다. 본드·타카의 실제 저항력은 미확인입니다.</p>
-</section>
-<section id="warp">
-<div class="row"><strong>대각선 뒤틀림 비교 · 9줄부터 5줄까지</strong><div class="wbuttons"><button id="ex" onclick="modeWarp(false)">가정 비교</button><button id="real" onclick="modeWarp(true)">실측값 입력</button></div></div>
-<p id="warn"></p>
-<div class="row"><div id="wtabs" class="wbuttons"></div><div class="legend"><div class="wbar"></div><div class="row"><small id="wmin"></small><small>기준면 0</small><small id="wmax"></small></div></div></div>
-<div class="wg"><figure><figcaption id="ca"></figcaption><div class="duo" id="pair0"><canvas id="map0" width="600" height="720"></canvas><canvas id="shape0" width="600" height="720"></canvas></div></figure>
-<figure><figcaption id="cb"></figcaption><div class="duo" id="pair1"><canvas id="map1" width="600" height="720"></canvas><canvas id="shape1" width="600" height="720"></canvas></div></figure></div>
-<div class="row"><small id="mag"></small><label>동시 회전　<input type="range" id="wangle" min="-60" max="25" value="-35" oninput="paintWarp()"></label></div>
-<div id="assume" class="row"><label>9줄 전체 비틀림 강성 중 가로재 몫 가정　<input id="share" type="range" min="0" max="90" value="30" oninput="paintWarp()"> <b id="shareout"></b></label><small>0%로 설정하면 전 배치의 변위가 같습니다.</small></div>
-<div id="measure" hidden><b id="mlabel"></b><div class="wgrid" id="wgrid"></div><small>같은 지지·온습도·경과 시간에서 원래 곡면 대비 앞쪽은 +, 뒤쪽은 −로 입력하세요. 각 배치의 값은 이 페이지를 열어 둔 동안만 유지됩니다.</small></div>
-<div id="wstat" aria-live="polite"></div>
-<div class="row"><b id="tlabel"></b><label>허용 대각선 차이 (mm) <input type="number" id="twlim" min="0" step="any" placeholder="미설정" oninput="paintWarp()"></label></div>
-<div class="tab"><table><thead><tr><th>가로재</th><th>대각선 차이 (mm)</th><th>9줄 대비 (mm)</th><th>변화율</th><th>국부 휨 (mm)</th><th>1,200 이음 받침</th><th>뒤틀림 기준</th></tr></thead><tbody id="wrows"></tbody></table></div>
-<p id="decision"></p>
-<details><summary>지표 계산과 적용 한계</summary>
-<p>대각선 차이 = |(좌상 + 우하) − (우상 + 좌하)| ÷ 2. 같은 기준으로 측정한 두 대각선 끝점의 평균 면외 변위 차이입니다. 중앙부 들뜸과 접착 파손을 판정하지 않습니다. 지도는 입력 9점 사이를 보간합니다.</p>
-<p>가정 비교는 9줄 예시 변위에 1 ÷ [1 − 가로재 강성 몫 × (9 − 줄 수) ÷ 9]를 곱합니다. 같은 가상 비틀림 모멘트, 가로재별 동일 강성 기여, 나머지 강성 일정 및 동일한 변형 모양을 가정한 민감도 예시입니다. 초기 30%와 9점은 임의 설정입니다. 함수율과 수축률, 가로재 위치, 홈 가공, 고정·접착 상태에 따른 실제 강성은 반영하지 않습니다.</p>
-<p>균등 7·5줄은 1,200 mm 이음선과 가로재 중심이 일치합니다. 9줄은 걸레받이 보강 포함 기존 배치입니다. 이음부와 걸레받이 체결, 곡면 마감 품질은 별도 검증이 필요합니다.</p></details></section>
+
+<aside aria-live="polite" id="verdict"></aside>
+<div id="all" aria-label="수량별 최대 휨과 기존 최대 간격 대비 결과"></div>
+<small>비교 조건은 최대 중심 간격 396 mm 이하입니다. 보라색 점선은 높이 1,200 mm의 합판 이음선입니다. 색상은 휨의 크기를 나타내며 파손 여부를 뜻하지 않습니다.</small>
+<details open><summary>계산 방법과 적용 범위</summary>
+<p><b>누르는 힘과 휨</b>　압력(Pa) × 면적(㎡) = 힘(N). 화살표는 판을 수직으로 누르는 균일한 압력입니다. 한 칸은 폭 275 mm, 높이는 가로재 중심 간격에서 24 mm를 뺀 값입니다. 두께 4 mm 합판의 네 변이 단순지지된 것으로 보고 나비에 급수로 중앙 휨을 구했습니다. 탄성계수 5,000 MPa, 포아송비 0.30을 적용한 등방성 평판 근사입니다.</p>
+<p><b>모듈 무게</b>　골조와 판재의 부피에 밀도 600 kg/㎥를 곱한 추정 질량입니다. A형 1개에 세로재 5개와 연결재 1개(24 × 70 × 2,400 mm), 가로재 1개당 순면적 0.07722 ㎡와 두께 24 mm를 적용하고 세로재 맞홈 5곳씩을 뺐습니다. 판재는 전개폭 1,220 mm, 하지 4T × 높이 2,400 mm, 마감 9T × 높이 2,330 mm입니다. 철물·접착제·걸레받이 마감은 제외했습니다.</p>
+<p><b>아래로 전달되는 힘</b>　바닥 지지 조건에서 각 높이 위의 질량 × 9.81로 계산합니다. 가로재는 중심 높이에 집중시켰습니다. 이 힘은 전면 압력과 방향이 달라 합판 휨에 더하지 않았습니다.</p>
+<p><b>판단 범위</b>　396 mm는 기존 9개의 가장 넓은 간격입니다. 기존 간격을 유지하는 비교 조건이며 법정 허용치가 아닙니다. 중앙 이음은 상·하 두 장 시공 시에만 해당합니다. 이음부가 지지되지 않으면 표시된 연속판 휨만으로 마감 품질을 판정할 수 없습니다. 곡률·결 방향·마감의 보강 효과와 체결 강도는 반영하지 않았습니다. 현장 적용 전 실물 시험과 별도 검토가 필요합니다.</p></details>
 <script>
 const $=s=>document.getElementById(s),ns=[
 ['기존 9개',[0,50,340,630,910,1306,1666,2026,2376]],
 ['균등 8개',Array.from({length:8},(_,i)=>2376*i/7)],
 ['균등 7개',[0,396,792,1188,1584,1980,2376]],
 ['균등 6개',[0,475.2,950.4,1425.6,1900.8,2376]],
-['균등 5개',[0,594,1188,1782,2376]]
+['균등 5개',[0,594,1188,1782,2376]],
+['균등 4개',[0,792,1584,2376]],
+['균등 3개',[0,1188,2376]]
 ],pi=Math.PI;
-let width=1220,dx=299,clearX=275;function model([name,z]){let n=z.length;
+let pressure=100,scaleMax=.25;let width=1220,dx=299,clearX=275;function model([name,z]){let n=z.length;
 let pitch=Math.max(...z.slice(1).map((h,i)=>h-z[i])),b=pitch-24,D=5000*64/10.92,F=Array.from({length:41},()=>new Float64Array(41));
 for(let i=1;i<40;i+=2)for(let j=1;j<40;j+=2){
-let a=16e-4/(pi**6*D*i*j*((i/clearX)**2+(j/b)**2)**2);
+let a=(16*pressure/1e6)/(pi**6*D*i*j*((i/clearX)**2+(j/b)**2)**2);
 for(let x=0;x<=40;x++){let v=a*Math.sin(i*pi*x/40);for(let y=0;y<=40;y++)F[x][y]+=v*Math.sin(j*pi*y/40)}}
 return {name,z,n,pitch,b,F,w:F[20][20]}}
 let data=[],base,chosen,cache=new Map();
@@ -107,11 +43,11 @@ let ctx=el.getContext('2d'),field=model(['',[0,g]]).F;
 for(let i=0;i<=40;i++)for(let j=0;j<=40;j++){ctx.fillStyle=color(field[i][j]);ctx.fillRect(i,j,1,1)}
 cache.set(key,el);return el}
 function setWidth(v){
-let idx=chosen?data.indexOf(chosen):4;width=v;dx=(width-24)/4;clearX=dx-24;
+scaleMax=pressure<=100?.30:.4;let idx=chosen?data.indexOf(chosen):2;width=v;dx=(width-24)/4;clearX=dx-24;
 data=ns.map(model);base=data[0];chosen=data[idx];
 cache.clear();draw('ref',base);render()
 }
-function color(v){let c=[[32,63,152],[17,167,223],[41,199,164],[255,221,74],[253,129,41],[206,44,52]],s=Math.min(4.999,Math.max(0,v/.21*5)),i=Math.floor(s);return 'rgb('+c[i].map((a,j)=>Math.round(a+(c[i+1][j]-a)*(s-i))).join(',')+')'}
+function color(v){let c=[[32,63,152],[17,167,223],[41,199,164],[255,221,74],[253,129,41],[206,44,52]],s=Math.min(4.999,Math.max(0,v/scaleMax*5)),i=Math.floor(s);return 'rgb('+c[i].map((a,j)=>Math.round(a+(c[i+1][j]-a)*(s-i))).join(',')+')'}
 let yaw=-19,tilt=29,flatMode=false,views={};
 function view(a,b){flatMode=false;yaw=Math.min(65,Math.max(-85,a));tilt=Math.min(82,Math.max(-18,b));redraw()}
 function redraw(){
@@ -169,267 +105,37 @@ $(id).innerHTML='<div class="row"><strong>'+d.name+'</strong><b>최대 휨 '+w.t
 let c=$(id).querySelector('.plate canvas').getContext('2d');c.scale(2,2);c.textAlign='center';c.font='14px sans-serif';c.fillStyle='#49616a';c.fillText('H 2,400',61,26);
 let gap=d.z.slice(1).map((h,i)=>h-d.z[i]),y=42+(2376-d.z[gap.indexOf(pitch)+1])*.09;
 let regions=gap.flatMap((g,i)=>Math.abs(g-pitch)<.001?[+(d.z[i]+12+g/2).toFixed(2)]:[]);
-prepareWall(id,d,regions);
-c.clearRect(0,0,500,278);let p=(i,j)=>[330+(j/40-.5)*b*.4+(i/40-.5)*clearX*.30,131-(i/40-.5)*clearX*.40+(j/40-.5)*b*.08+F[i][j]*111];
+prepareWall(id,d,regions);addLoads(id,d);
+c.clearRect(0,0,500,278);let p=(i,j)=>[330+(j/40-.5)*b*Math.min(.4,208/b)+(i/40-.5)*clearX*.30,131-(i/40-.5)*clearX*.40+(j/40-.5)*b*Math.min(.08,42/b)+F[i][j]*78];
 for(let i=39;i>=0;i--)for(let j=0;j<40;j++){
 c.beginPath();c.moveTo(...p(i,j));c.lineTo(...p(i+1,j));c.lineTo(...p(i+1,j+1));c.lineTo(...p(i,j+1));c.closePath();c.fillStyle=c.strokeStyle=color((F[i][j]+F[i+1][j+1])/2);c.lineWidth=.85;c.fill();c.stroke()}
 c.strokeStyle='#102b4966';c.lineWidth=.7;for(let i=0;i<=40;i+=5)for(let flip of [0,1]){c.beginPath();for(let j=0;j<=40;j++)c.lineTo(...(flip?p(j,i):p(i,j)));c.stroke()}
-c.beginPath();c.arc(...p(20,20),4,0,pi*2);c.fillStyle='white';c.fill();c.strokeStyle='#172f33';c.stroke();c.fillStyle='#35505a';c.fillText('한 칸  ·  폭 '+clearX+' × 높이 '+Number(b.toFixed(1))+' mm',330,250)}
-let realMode=false,selectedW=-1;
-const samples=Array.from({length:5},()=>Array(9).fill(null)),trial=[2.4,.3,-1.6,.7,-.45,-.9,-1.85,-.2,1.15];
-const diag=p=>p?Math.abs(p[0]+p[8]-p[2]-p[6])/2:null;
-function modeWarp(v){realMode=v;selectedW=-1;paintWarp()}
-function setWarp(i){chosen=data[i];render()}
-function editWarp(i,el){samples[data.indexOf(chosen)][i]=el.value!==''&&Number.isFinite(+el.value)?+el.value:null;paintWarp()}
-function paintWarp(){
- const idx=data.indexOf(chosen),r=Number($('share').value)/100;
- const sets=data.map((d,i)=>realMode?(samples[i].includes(null)?null:samples[i]):trial.map(x=>x/(1-r*i/9)));
- const q=sets.map(diag),lim=Math.max(0.1,...sets.filter(Boolean).flat().map(Math.abs)),mag=340/lim;
- $('ex').className=realMode?'':'on';$('real').className=realMode?'on':'';
- $('measure').hidden=!realMode;$('assume').hidden=realMode;
- $('warn').textContent=realMode?'실측 모드 · 수량별로 9점을 모두 입력한 배치만 비교합니다.':'가정 비교 전용 · 가로재가 전체 강성에 기여하는 비율을 바꿔 보는 예시입니다. 실제 수축·팽창 예측값이나 시공 판정값이 아닙니다.';
- $('wtabs').innerHTML=data.map((d,i)=>'<button class="'+(i===idx?'on':'')+'" onclick="setWarp('+i+')">'+(i?'균등 ':'기존 ')+d.n+'줄</button>').join('');
- $('shareout').textContent=Math.round(100*r)+'%';
- if(realMode&&idx!==selectedW){
- $('mlabel').textContent=chosen.n+'줄 · 실측 변위 9점 (mm)';
- $('wgrid').innerHTML='<span></span><span>좌측</span><span>중앙</span><span>우측</span>'+samples[idx].map((v,i)=>(i%3===0?'<span>'+['상단','중간','하단'][i/3]+'</span>':'')+'<input type="number" step="any" placeholder="—" value="'+(v??'')+'" aria-label="'+['상단','중간','하단'][Math.floor(i/3)]+['좌측','중앙','우측'][i%3]+'" oninput="editWarp('+i+',this)">').join('');selectedW=idx}
- $('wmin').textContent='뒤 −'+lim.toFixed(2);$('wmax').textContent='앞 +'+lim.toFixed(2)+' mm';
- $('mag').textContent='전개도와 곡면 · 점선은 원래 형상 · '+(sets.some(Boolean)?'변형 '+mag.toFixed(1)+'배 확대':'같은 눈금 적용');
- [0,idx].forEach((i,j)=>{let p=sets[i];$('pair'+j).className=p?'duo':'duo missing';$(j?'cb':'ca').textContent=(i?'균등 ':'기존 ')+data[i].n+'줄 · '+(q[i]===null?'입력 대기':q[i].toFixed(2)+' mm');if(p)drawShape(p,data[i],j,lim,mag)});
- const signed=(n,k)=>(n>0?'+':'')+n.toFixed(k),mx=Math.max(.001,...q.filter(x=>x!==null)),limit=$('twlim'),valid=limit.value!==''&&limit.validity.valid,pass=x=>x<=+limit.value+1e-9;
- $('wstat').textContent=(realMode?'실측 입력':'가상 조건')+'  |  '+(q[0]===null||q[idx]===null?'기존 9줄과 선택한 배치의 값을 입력하세요.':'9줄 대비 '+chosen.n+'줄의 대각선 차이 변화  '+signed(q[idx]-q[0],2)+' mm'+(q[0]?'  ('+signed((q[idx]/q[0]-1)*100,1)+'%)':''));
- $('tlabel').textContent=realMode?'실측 입력 비교':'가정에 따른 변화 · 예시';
- $('wrows').innerHTML=data.map((d,i)=>{let v=q[i],ok=v!==null&&q[0]!==null;return '<tr class="'+(i===idx?'sel':'')+'">'+['<button onclick="setWarp('+i+')">'+d.n+'줄</button>',v===null?'—':'<span class="barbg"><span class="bar" style="width:'+100*v/mx+'%"></span></span>'+v.toFixed(2),ok?signed(v-q[0],2):'—',ok&&q[0]?signed(100*(v/q[0]-1),1)+'%':'—',d.w.toFixed(3),d.z.includes(1188)?'중심 일치':'별도 검토',v===null||!valid?'—':pass(v)?'이내':'초과'].map(x=>'<td>'+x+'</td>').join('')+'</tr>'}).join('');
- let allowed=data.filter((d,i)=>q[i]!==null&&pass(q[i])),both=allowed.filter(d=>d.z.includes(1188)&&d.w<=base.w+1e-9);
- $('decision').textContent=!valid?'허용치를 입력하면 뒤틀림 조건과 중앙 이음 받침, 기존 이하의 국부 휨을 함께 비교합니다.':(realMode?'입력 완료 '+q.filter(x=>x!==null).length+'개 배치 기준':'가상 조건 예시')+' · 뒤틀림 이내 '+(allowed.map(d=>d.n+'줄').join(', ')||'없음')+' / 중앙 받침과 기존 이하 국부 휨까지 충족하는 후보 '+(both.map(d=>d.n+'줄').join(', ')||'없음')+'. 시공 적합성은 별도 확인이 필요합니다.'
-}
-function drawShape(wp,d,side,lim,mag){
- const a=$('map'+side).getContext('2d'),b=$('shape'+side).getContext('2d'),ang=Number($('wangle').value)*pi/180;
- const val=(x,y)=>{let i=x<.5?0:1,j=y<.5?0:1,k=i+j*3,u=x*2-i,v=y*2-j;return (wp[k]*(1-u)+wp[k+1]*u)*(1-v)+(wp[k+3]*(1-u)+wp[k+4]*u)*v};
- function shade(z){let cs=[[21,54,138],[37,166,219],[234,242,235],[246,171,69],[189,39,41]],q=Math.max(0,Math.min(3.99999,2+2*z/lim)),i=Math.floor(q);return 'rgb('+cs[i].map((n,j)=>Math.round(n+(cs[i+1][j]-n)*(q-i))).join(',')+')'}
- function project(u,v,ref=false){
- let l=u*lens.at(-1),i=1;while(i<lens.length-1&&lens[i]<l)i++;
- let r=(l-lens[i-1])/(lens[i]-lens[i-1]),X=pathA[i-1][0]*(1-r)+pathA[i][0]*r-750,Y=pathA[i-1][1]*(1-r)+pathA[i][1]*r+927;
- Y-=ref?0:mag*val(u,v);
- return [300+.264*(X*Math.cos(ang)-Y*Math.sin(ang)),360+(v-.5)*557-.118*(X*Math.sin(ang)+Y*Math.cos(ang))]
- }
- a.clearRect(0,0,600,720);b.clearRect(0,0,600,720);
- let N=48,M=72;
- function path(c,pts){c.beginPath();for(let p of pts)c.lineTo(...p)}
- for(let i=N-1;i>=0;i--)for(let j=0;j<M;j++){
- let x=i/N,y=j/M,X=(i+1)/N,Y=(j+1)/M,z=val((x+X)/2,(y+Y)/2);
- a.fillStyle=b.strokeStyle=b.fillStyle=shade(z);a.fillRect(137+326*x,40+640*y,326/N+1,640/M+1);
- path(b,[project(x,y),project(X,y),project(X,Y),project(x,Y)]);b.closePath();b.lineWidth=1.5;b.fill();b.stroke()
- }
- const positions=d.z;for(let d of positions){
- let y=1-(d+12)/2400;a.fillStyle='#37495199';a.fillRect(137,40+y*640-2,326,4)
- }
- for(let i=0;i<5;i++){a.fillRect(137+(12+i*dx)*326/1220-2,40,4,640)}
- for(let k=0;k<=12;k++){
- b.strokeStyle='#14334b55';b.lineWidth=1.2;
- for(let axis of [0,1]){path(b,Array.from({length:49},(_,i)=>axis?project(i/48,k/12):project(k/12,i/48)));b.stroke()}
- }
- b.save();b.setLineDash([9,6]);b.strokeStyle='#253642';b.lineWidth=3;
- for(let e of [0,1])for(let axis of [0,1]){path(b,Array.from({length:49},(_,i)=>axis?project(i/48,e,true):project(e,i/48,true)));b.stroke()}b.restore();
- a.font='bold 25px sans-serif';a.textAlign='center';a.textBaseline='middle';
- wp.forEach((z,i)=>{let x=137+i%3*163,y=40+Math.floor(i/3)*320;a.fillStyle='#ffffffef';a.fillRect(x-57,y-21,114,42);a.fillStyle='#152d3a';a.fillText((z>0?'+':'')+z.toFixed(2),x,y)});
-}
-for(let side of [0,1]){
- let startDrag;const canvas=$('shape'+side);
- canvas.onpointerdown=e=>{startDrag=[e.clientX,+$('wangle').value];e.currentTarget.setPointerCapture(e.pointerId)};
- canvas.onpointermove=e=>{if(startDrag){$('wangle').value=startDrag[1]+(e.clientX-startDrag[0])*.45;paintWarp()}};
- canvas.onlostpointercapture=()=>startDrag=null
-}
-function updateJoint(){
- const centers=d=>d.z.map(x=>+(x+12).toFixed(2)), fmt=n=>+n.toFixed(2);
- const z=centers(chosen);
- $('jname').textContent=chosen.name+' · 고정 높이 '+z.length+'곳';
- const end=chosen.z.findIndex((x,i)=>i>0&&Math.abs(x-chosen.z[i-1]-chosen.pitch)<.001);
- let x=h=>30+h/6,lo=x(z[end-1]),hi=x(z[end]);
- $('jplot').innerHTML='<svg class="jdraw" viewBox="0 0 460 142" role="img" aria-label="가로재별 고정 위치"><rect x="30" y="58" width="400" height="24" rx="4" fill="#cfdfdb"/><rect x="'+lo+'" y="58" width="'+(hi-lo)+'" height="24" fill="#f2ca8c"/><path fill="none" stroke="#9d531e" d="M'+lo+' 53V36H'+hi+'V53"/><text x="230" y="20" text-anchor="middle" font-size="15" fill="#804214">최대 간격 '+fmt(chosen.pitch)+' mm</text>'+z.map(h=>'<circle cx="'+x(h)+'" cy="70" r="3.8" fill="#006052" stroke="white"/>').join('')+'<g font-size="13" fill="#405964" text-anchor="middle"><text x="30" y="106">바닥 0</text><text x="230" y="106">1,200</text><text x="429" y="106">2,400</text></g><path stroke="#59686b" stroke-dasharray="3 3" d="M230 46V92"/></svg>';
- $('jlevels').textContent='바닥 기준 중심 높이 (mm)　'+z.join(' / ');
- $('jcompare').textContent='기존 9줄 대비 고정 높이 '+(9-chosen.n)+'곳 감소 · 최대 간격 '+fmt(base.pitch)+' → '+fmt(chosen.pitch)+' mm';
- jcalc()
-}
-let currentJ,jfree,jmax,jgap;
-const jlabels=['A 하단 (mm)','A 중앙 (mm)','A 상단 (mm)','B 하단 (mm)','B 중앙 (mm)','B 상단 (mm)','연속 강성비 r','점 고정 s (mm)','전달 길이 ℓ (mm)'],jvals=[-1,1,2,1,0,-1,1,300,150];
-$('ji').innerHTML=jlabels.map((l,i)=>'<label>'+l+'<input id="jv'+i+'" type="number" min="'+(i<6?-50:0)+'" max="'+(i<7?50:3000)+'" step="any" value="'+jvals[i]+'" onchange="jcalc()"></label>').join('');
-function jpreset(i){
- let v=[jvals,[0,2,0,0,2,0,1,300,150],[0,2,0,0,0,0,1,300,150]][i];
- for(let j=0;j<9;j++){if(i!==3)$('jv'+j).value=v[j];else if(j===6||j===7)$('jv'+j).value=0}
- jcalc()
-}
-function pairResult(A,B){
- let gaps=A.map((x,i)=>Math.abs(x-B[i])),out=A.map((x,i)=>Math.max(0,x,B[i])),g=Math.max(...gaps),p=Math.max(...out);
- return {A,B,gaps,g,p,gi:gaps.findIndex(v=>g-v<1e-8),pi:out.findIndex(v=>p-v<1e-8)}
-}
-function coupled(d,u,h=10){
- const n=2400/h+1,vec=()=>new Float64Array(n),diag=vec(),off=vec(),far=vec(),rhs=vec(),gap=vec(),A=[],B=[],r=u[6],k=(u[8]/h)**4;
- function quadratic(j,t){return (1-t)*(1-2*t)*u[j]+4*t*(1-t)*u[j+1]+t*(2*t-1)*u[j+2]}
- for(let i=0;i<n;i++){
- let t=i/(n-1),w=i===0||i===n-1?.5:1;
- A.push(quadratic(0,t));B.push(quadratic(3,t));gap[i]=A[i]-B[i];diag[i]=(1+r)*w;rhs[i]=-r*w*gap[i];
- }
- if(!d)return pairResult(A,B);
- for(let i=1;i<n-1;i++){diag[i-1]+=k;diag[i]+=4*k;diag[i+1]+=k;off[i]-=2*k;off[i+1]-=2*k;far[i+1]+=k}
- for(let z of d.z){
- let j=(z+12)/h,i=Math.floor(j),b=j-i,a=1-b,q=u[7]/h,load=q*(a*gap[i]+b*gap[i+1]);
- diag[i]+=q*a*a;diag[i+1]+=q*b*b;off[i+1]+=q*a*b;rhs[i]-=load*a;rhs[i+1]-=load*b
- }
- for(let i=0;i<n;i++){
- if(i>1){far[i]/=diag[i-2];off[i]-=far[i]*off[i-1];rhs[i]-=far[i]*rhs[i-2]}
- if(i){off[i]/=diag[i-1];rhs[i]-=off[i]*rhs[i-1]}
- diag[i]=Math.sqrt(diag[i]-off[i]**2-far[i]**2);rhs[i]/=diag[i]
- }
- for(let i=n-1;i>=0;i--){if(i+1<n)rhs[i]-=off[i+1]*rhs[i+1];if(i+2<n)rhs[i]-=far[i+2]*rhs[i+2];rhs[i]/=diag[i];A[i]+=rhs[i]/2;B[i]-=rhs[i]/2}
- return pairResult(A,B)
-}
-const jf=x=>Math.abs(x)<.0005?'0.000':x.toFixed(3);
-let jindex=120;
-function jcalc(){
- const u=jvals.map((v,i)=>{let el=$('jv'+i);if(el.value===''||!el.validity.valid)el.value=v;return +el.value});
- const ix=data.indexOf(chosen);
- $('jn').innerHTML=data.map((d,i)=>'<button onclick="setWarp('+i+')" class="'+(d===chosen?'on':'')+'">'+d.name+'</button>').join('');
- $('jinputs').textContent='가상 입력 · 하단 / 중앙 / 상단 (mm)　 A '+u.slice(0,3).map(x=>+x.toFixed(3)).join(' / ')+'　 B '+u.slice(3,6).map(x=>+x.toFixed(3)).join(' / ')+'　 |　 r '+u[6]+' · s '+u[7]+' · ℓ '+u[8];
- const res=data.map(d=>coupled(d,u));jfree=coupled(null,u);currentJ=res[data.indexOf(chosen)];
- jmax=Math.max(.01,...[jfree,...res].flatMap(p=>[...p.A,...p.B].map(Math.abs)));jgap=Math.max(.01,jfree.g,...res.map(p=>p.g));
- $('jminus').textContent='뒤 −'+jmax.toFixed(2);$('jplus').textContent='앞 +'+jmax.toFixed(2)+' mm';
- $('ja').textContent='결합 후 · '+chosen.name;
- $('jc').textContent='최대 단차 '+jf(jfree.g)+' → '+jf(currentJ.g)+' mm　 |　 최대 전면 돌출 '+jf(jfree.p)+' → '+jf(currentJ.p)+' mm　 |　 '+(jfree.g<1e-8?'두 모듈이 같이 움직이면 단차 없이도 돌출됩니다.':'기존 9줄의 결합 후 최대 단차 '+jf(res[0].g)+' mm');
- $('jlist').innerHTML=res.map((p,i)=>'<tr class="'+(data[i]===chosen?'sel':'')+'">'+['<button onclick="setWarp('+i+')">'+data[i].name+'</button>',+data[i].pitch.toFixed(2),jf(jfree.g),jf(p.g),p.g<.0005?'—':p.gi*10,jf(p.p),(p.g-res[0].g>=.0005?'+':'')+jf(p.g-res[0].g),data[i].z.includes(1188)?'일치':'별도 검토'].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
- const gapChange=currentJ.g-res[0].g, up=gapChange>=.0005, down=gapChange<=-.0005;
- $('gapDiff').innerHTML='<span>기존 9개 최대 단차 '+jf(res[0].g)+' mm</span><b class="'+(up?'more':'')+'">'+(up||down?jf(Math.abs(gapChange))+' mm '+(up?'증가':'감소'):'차이 0.000 mm')+'</b>';
- $('jremain').textContent='결합 후 최대 단차 '+jf(currentJ.g)+' mm　·　최대 돌출 '+jf(currentJ.p)+' mm';
- jprobe(currentJ.g<.0005?currentJ.pi:currentJ.gi)
-}
-let cornerMode=0;
-function changeCorner(m){cornerMode=m;jprobe(jindex)}
-const profiles34={"BJ01":[[74.93,-0.88],[51.43,-0.84],[51.46,11.16],[28.42,11.05],[28.43,-0.8],[4.93,-0.75],[4.9,23.01],[74.98,23.11]],"AF01":[[730.94,-721.09],[739.77,-722.85],[772.93,-556.14],[774.35,-548.19],[775.46,-540.06],[776.26,-531.77],[776.73,-523.33],[776.84,-514.77],[776.59,-506.1],[775.96,-497.35],[774.94,-488.54],[773.53,-479.7],[771.71,-470.84],[769.48,-462.0],[766.83,-453.21],[763.77,-444.49],[760.31,-435.87],[756.43,-427.39],[752.16,-419.06],[747.5,-410.93],[742.47,-403.0],[737.07,-395.32],[731.34,-387.9],[725.28,-380.77],[718.93,-373.94],[712.29,-367.44],[705.41,-361.28],[698.3,-355.47],[690.98,-350.03],[683.5,-344.96],[675.87,-340.26],[668.12,-335.95],[660.27,-332.02],[652.36,-328.47],[644.41,-325.3],[636.44,-322.5],[628.47,-320.07],[620.54,-317.99],[612.65,-316.26],[238.46,-241.72],[224.82,-238.0],[211.2,-233.19],[197.72,-227.25],[184.51,-220.19],[171.7,-212.02],[165.5,-207.53],[159.45,-202.77],[153.57,-197.76],[147.87,-192.5],[142.37,-187.0],[137.09,-181.28],[132.04,-175.35],[127.23,-169.23],[122.67,-162.92],[114.35,-149.82],[110.6,-143.06],[107.14,-136.18],[101.08,-122.16],[96.2,-107.88],[92.48,-93.49],[89.91,-79.13],[88.43,-64.91],[88.09,-57.89],[87.93,-0.87],[78.93,-0.88],[79.1,-58.17],[80.08,-72.92],[80.99,-80.38],[83.69,-95.41],[85.48,-102.94],[87.58,-110.46],[89.98,-117.95],[92.69,-125.4],[95.7,-132.78],[99.02,-140.07],[102.65,-147.26],[106.57,-154.34],[110.78,-161.27],[115.27,-168.04],[120.04,-174.64],[125.07,-181.05],[130.36,-187.26],[135.88,-193.24],[141.63,-198.99],[147.59,-204.49],[153.75,-209.73],[160.08,-214.71],[166.57,-219.41],[173.2,-223.83],[179.96,-227.96],[193.79,-235.35],[207.89,-241.55],[222.14,-246.59],[236.41,-250.48],[610.89,-325.09],[618.43,-326.74],[626.02,-328.73],[633.63,-331.06],[641.25,-333.73],[648.85,-336.76],[656.41,-340.15],[663.91,-343.91],[671.32,-348.03],[678.62,-352.52],[685.77,-357.37],[692.76,-362.57],[699.56,-368.12],[706.14,-374.01],[712.48,-380.23],[718.56,-386.75],[724.35,-393.57],[729.83,-400.66],[734.98,-408.0],[739.8,-415.58],[744.25,-423.35],[748.33,-431.31],[752.04,-439.42],[755.35,-447.66],[758.27,-455.99],[760.8,-464.4],[762.93,-472.85],[764.67,-481.31],[766.03,-489.77],[767.0,-498.19],[767.6,-506.56],[767.84,-514.84],[767.73,-523.02],[767.29,-531.09],[766.52,-539.01],[765.46,-546.78]],"AJ01":[[4.91,-12.75],[4.93,-0.75],[28.43,-0.8],[28.42,11.05],[51.46,11.16],[51.43,-0.84],[74.93,-0.88],[74.91,-12.88]],"AV01":[[731.7,-696.78],[663.04,-683.12],[667.72,-659.58],[736.38,-673.24]],"AV02":[[750.81,-600.68],[682.16,-587.02],[686.83,-563.52],[686.84,-563.48],[755.49,-577.14]],"AV03":[[572.91,-392.98],[549.41,-388.31],[549.37,-388.3],[563.03,-319.65],[586.57,-324.33]],"AV04":[[276.22,-333.97],[252.72,-329.29],[252.68,-329.28],[266.34,-260.63],[289.88,-265.31]],"AV05":[[74.94,-60.88],[4.94,-60.75],[4.99,-36.75],[74.99,-36.89]],"AH01":[[5.13,-60.75],[5.6,-70.47],[6.43,-80.27],[7.61,-90.15],[9.17,-100.07],[11.1,-110.03],[13.41,-120.0],[16.12,-129.95],[19.22,-139.87],[22.72,-149.74],[26.61,-159.53],[30.89,-169.22],[35.57,-178.78],[40.62,-188.2],[46.06,-197.44],[51.86,-206.5],[58.03,-215.33],[64.54,-223.93],[71.38,-232.28],[78.53,-240.35],[85.99,-248.12],[93.73,-255.59],[101.73,-262.73],[109.97,-269.54],[118.43,-276.0],[127.09,-282.11],[135.93,-287.84],[144.92,-293.21],[154.04,-298.2],[163.27,-302.81],[172.59,-307.04],[181.98,-310.89],[191.4,-314.37],[200.85,-317.47],[210.31,-320.21],[219.74,-322.58],[252.68,-329.28],[259.48,-294.93],[283.02,-299.59],[276.22,-333.97],[549.37,-388.3],[556.2,-353.97],[579.74,-358.65],[572.91,-392.98],[601.13,-398.69],[610.56,-401.37],[620.01,-404.91],[624.7,-407.01],[633.95,-411.9],[642.92,-417.69],[647.26,-420.92],[655.56,-428.02],[663.26,-435.93],[666.85,-440.16],[673.45,-449.12],[676.44,-453.81],[681.74,-463.58],[686.09,-473.72],[687.91,-478.89],[690.8,-489.35],[692.72,-499.85],[693.69,-510.27],[693.78,-520.49],[693.5,-525.49],[692.36,-535.23],[686.84,-563.48],[721.17,-570.31],[716.48,-593.85],[682.16,-587.02],[680.55,-595.08],[667.72,-659.58],[702.05,-666.41],[697.37,-689.95],[663.04,-683.12],[658.36,-706.66],[727.02,-720.31],[760.18,-553.6],[761.5,-546.16],[762.55,-538.55],[763.3,-530.78],[763.73,-522.89],[763.84,-514.87],[763.61,-506.76],[763.02,-498.56],[762.07,-490.31],[760.74,-482.03],[759.03,-473.74],[756.95,-465.46],[754.47,-457.23],[751.61,-449.07],[748.36,-441.0],[744.73,-433.06],[740.73,-425.26],[736.37,-417.64],[731.66,-410.23],[726.61,-403.03],[721.24,-396.09],[715.57,-389.41],[709.62,-383.02],[703.41,-376.93],[696.96,-371.16],[690.3,-365.72],[683.46,-360.63],[676.45,-355.88],[669.3,-351.48],[662.04,-347.45],[654.7,-343.77],[647.29,-340.45],[639.85,-337.48],[632.39,-334.86],[624.93,-332.58],[617.5,-330.63],[610.11,-329.01],[242.73,-255.93],[228.23,-252.53],[220.95,-250.41],[213.67,-247.99],[199.2,-242.26],[192.04,-238.95],[177.94,-231.42],[171.05,-227.2],[164.29,-222.7],[157.67,-217.9],[151.21,-212.83],[144.94,-207.48],[138.86,-201.87],[133.0,-196.01],[127.37,-189.91],[121.98,-183.59],[116.85,-177.05],[111.98,-170.32],[107.4,-163.41],[103.11,-156.34],[99.11,-149.13],[95.42,-141.8],[92.03,-134.36],[88.95,-126.84],[86.19,-119.25],[83.74,-111.61],[81.61,-103.94],[78.25,-88.59],[76.1,-73.33],[75.1,-58.29],[74.95,-12.89],[4.95,-12.75],[4.99,-36.75],[40.1,-36.82],[40.06,-60.82]],"AS01":[[730.94,-721.09],[732.12,-721.33],[765.28,-554.62],[766.64,-546.97],[767.72,-539.15],[768.48,-531.18],[768.93,-523.06],[769.04,-514.83],[768.8,-506.5],[768.2,-498.08],[767.22,-489.61],[765.86,-481.1],[764.1,-472.58],[761.96,-464.08],[759.41,-455.62],[756.47,-447.23],[753.14,-438.95],[749.41,-430.79],[745.3,-422.78],[740.82,-414.96],[735.98,-407.34],[730.79,-399.95],[725.28,-392.81],[719.45,-385.95],[713.34,-379.39],[706.96,-373.14],[700.34,-367.21],[693.5,-361.62],[686.47,-356.39],[679.27,-351.51],[671.93,-347.0],[664.47,-342.85],[656.93,-339.07],[649.32,-335.66],[641.67,-332.61],[634.01,-329.92],[626.35,-327.57],[611.12,-323.91],[236.68,-249.31],[222.5,-245.44],[208.33,-240.44],[194.31,-234.27],[180.57,-226.93],[173.85,-222.82],[167.25,-218.43],[160.8,-213.75],[154.51,-208.81],[148.39,-203.59],[142.46,-198.12],[136.75,-192.41],[131.26,-186.46],[126.0,-180.29],[121.0,-173.92],[116.26,-167.36],[111.79,-160.62],[107.6,-153.73],[103.71,-146.7],[100.11,-139.55],[96.8,-132.3],[91.11,-117.56],[88.72,-110.12],[84.86,-95.16],[82.18,-80.22],[80.65,-65.43],[80.3,-58.13],[80.13,-0.88],[78.93,-0.88],[79.1,-58.17],[80.08,-72.92],[80.99,-80.38],[83.69,-95.41],[85.48,-102.94],[87.58,-110.46],[89.98,-117.95],[92.69,-125.4],[95.7,-132.78],[99.02,-140.07],[102.65,-147.26],[106.57,-154.33],[110.78,-161.27],[115.27,-168.04],[120.04,-174.64],[125.07,-181.05],[130.36,-187.26],[135.88,-193.24],[141.63,-198.99],[147.59,-204.49],[153.75,-209.73],[160.08,-214.71],[166.57,-219.41],[173.2,-223.83],[179.96,-227.96],[193.79,-235.35],[207.89,-241.55],[222.14,-246.59],[236.41,-250.48],[610.89,-325.09],[618.43,-326.74],[626.02,-328.73],[633.63,-331.06],[641.25,-333.73],[648.85,-336.76],[656.41,-340.15],[663.91,-343.91],[671.32,-348.03],[678.62,-352.52],[685.77,-357.37],[692.76,-362.57],[699.56,-368.12],[706.14,-374.01],[712.48,-380.23],[718.56,-386.75],[724.35,-393.57],[729.83,-400.66],[734.98,-408.0],[739.79,-415.58],[744.25,-423.35],[748.33,-431.31],[752.04,-439.42],[755.35,-447.66],[758.27,-455.99],[760.8,-464.4],[762.93,-472.85],[764.67,-481.31],[766.03,-489.77],[767.0,-498.19],[767.6,-506.56],[767.84,-514.84],[767.73,-523.02],[767.29,-531.09],[766.52,-539.01],[765.46,-546.78]],"BF01":[[78.93,-0.88],[87.93,-0.87],[87.13,549.13],[79.33,549.12],[79.37,524.49],[78.17,524.49]],"BF02":[[-349.53,554.7],[-349.53,553.5],[48.12,554.42],[48.12,555.62],[72.29,555.68],[72.28,563.48],[-377.72,562.43],[-369.9,554.65]],"BF03":[[-381.39,88.49],[-372.39,88.51],[-372.44,125.29],[-373.03,529.91],[-374.23,529.9],[-374.26,550.71],[-382.07,558.49]],"BS01":[[78.93,-0.88],[80.13,-0.88],[79.32,555.69],[-374.27,554.64],[-373.59,88.5],[-372.39,88.51],[-373.07,553.44],[78.13,554.49]],"BH01":[[4.83,71.01],[39.89,71.06],[39.92,52.4],[39.92,47.06],[4.86,47.01],[4.9,23.01],[74.9,23.12],[74.13,550.48],[-369.06,549.45],[-368.39,88.51],[-298.39,88.61],[-298.43,112.61],[-333.43,112.56],[-333.46,136.56],[-298.46,136.61],[-298.48,153.0],[-298.89,431.62],[-333.89,431.56],[-333.92,455.56],[-298.92,455.62],[-298.96,479.62],[-274.96,479.67],[-275.04,514.67],[-251.04,514.73],[-250.96,479.73],[-239.45,479.75],[-43.77,480.21],[-43.85,515.21],[-19.85,515.26],[-19.77,480.26],[4.23,480.32],[4.27,456.32],[39.27,456.37],[39.3,432.37],[4.3,432.32]],"BV01":[[4.86,47.01],[4.83,71.01],[39.83,71.06],[74.83,71.11],[74.86,47.11]],"BV02":[[4.3,432.32],[4.27,456.32],[74.27,456.42],[74.3,432.42]],"BV03":[[-43.77,480.21],[-43.93,550.21],[-19.93,550.26],[-19.77,480.26]],"BV04":[[-274.96,479.67],[-275.04,514.67],[-275.12,549.67],[-251.12,549.73],[-251.04,514.73],[-250.96,479.73]],"BV05":[[-368.89,431.51],[-368.92,455.51],[-298.92,455.62],[-298.89,431.62],[-333.89,431.56]],"BV06":[[-368.43,112.51],[-368.46,136.51],[-298.46,136.61],[-298.43,112.61]]};
-let wallYaw=.78,wallPeak=0,wallDrag=null;
-function wallOverview(k){
- wallPeak=k;
- const canvas=$('realAB'),ctx=canvas.getContext('2d');
- if(!ctx.createImageData)return;
- const W=canvas.width,H=canvas.height,im=ctx.createImageData(W,H);
- if(!im)return;
- const pix=im.data,depth=new Float32Array(W*H).fill(-1e8),a=Math.cos(wallYaw),b=Math.sin(wallYaw),scale=H/2960;
- function pt([x,y],z){x-=190;y+=76;let d=a*x+b*y;return [W/2+scale*(b*x-a*y),H/2+scale*(.285*d-.9585*(z-1200)),d*.9585+.285*z]}
- function face(P,col,light){
- let lo=H,hi=0;
- for(let p of P){lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1])}
- let R=col[0]*light,G=col[1]*light,B=col[2]*light;
- for(let y=Math.max(0,Math.ceil(lo));y<Math.min(H,hi);y++){
- let hits=[];
- for(let i=0,j=P.length-1;i<P.length;j=i++){
- let u=P[j],v=P[i];if((u[1]>y)===(v[1]>y))continue;
- let t=(y-u[1])/(v[1]-u[1]);hits.push([u[0]+t*(v[0]-u[0]),u[2]+t*(v[2]-u[2])])}
- hits.sort((u,v)=>u[0]-v[0]);
- for(let i=0;i+1<hits.length;i+=2){
- let [l,z]=hits[i],[r,q]=hits[i+1],s=(q-z)/(r-l);
- for(let x=Math.max(0,Math.ceil(l));x<Math.min(W,r);x++){
- let idx=y*W+x,d=z+(x-l)*s;
- if(depth[idx]>=d)continue;
- depth[idx]=d;let h=idx*4;pix[h]=R;pix[h+1]=G;pix[h+2]=B;pix[h+3]=255
- }} }}
- function solid(P,z,h,col){
- let top=P.map(p=>pt(p,z+h)),bottom=P.map(p=>pt(p,z));
- for(let i=0,j=P.length-1;i<P.length;j=i++){
- let dx=P[i][0]-P[j][0],dy=P[i][1]-P[j][1];
- let f=.56+.37*Math.abs((dx*.97-dy*.24)/Math.hypot(dx,dy));
- face([bottom[j],bottom[i],top[i],top[j]],col,f)}
- face(top,col,1.14)
- }
- for(let [name,P] of Object.entries(profiles34)){
- let kind=name[1];
- if(kind==='H')chosen.z.forEach(z=>solid(P,z,24,[235,159,75]));
- if(kind==='V'||kind==='J')solid(P,0,2400,kind==='V'?[226,198,156]:[58,139,121]);
- if(kind==='S')solid(P,0,60,[107,117,125]);
- }
- ctx.clearRect(0,0,W,H);ctx.putImageData(im,0,0);
- pix.fill(0);
- for(let [n,P] of Object.entries(profiles34))if(n[1]==='F')solid(P,60,2330,[76,153,215]);
- let sheet=document.createElement('canvas');sheet.width=W;sheet.height=H;sheet.getContext('2d').putImageData(im,0,0);
- ctx.globalAlpha=1-Number($('trans34').value)/100;ctx.drawImage(sheet,0,0);ctx.globalAlpha=1;
- let [x,y]=pt([88,-1],k*10);
- ctx.beginPath();ctx.arc(x,y,22,0,2*Math.PI);ctx.fillStyle='#ff602c55';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle='#b4350b';ctx.stroke();
- ctx.beginPath();ctx.arc(x,y,10,0,2*Math.PI);ctx.fillStyle='#e4430f';ctx.fill();ctx.strokeStyle='white';ctx.stroke();
-}
-$('realAB').onpointerdown=e=>{wallDrag=[e.clientX,wallYaw];e.target.setPointerCapture(e.pointerId)};
-$('realAB').onpointermove=e=>{if(wallDrag){wallYaw=wallDrag[1]-(e.clientX-wallDrag[0])*.009;wallOverview(wallPeak)}};
-$('realAB').onlostpointercapture=()=>wallDrag=null;
-$('realAB').ondblclick=()=>{wallYaw=.78;wallOverview(wallPeak)};
-$('trans34').oninput=()=>wallOverview(wallPeak);
-function jprobe(k){
- wallOverview(k);
- jindex=k;
- $('angle1').className=cornerMode?'':'on';$('angle2').className=cornerMode?'on':'';
- $('cornerDesc').textContent='A·B 이음부 최대 단차　'+jf(currentJ.gaps[k])+' mm';
- const delta=currentJ.A[k]-currentJ.B[k],side=(Math.abs(delta)<.0005?jfree.A[k]-jfree.B[k]:delta)<0?-1:1;
- [jfree,currentJ].forEach((p,i)=>{
- let av=p.A[k],bv=p.B[k],gap=p.gaps[k],id='ed'+i;
- const scale=110/Math.max(2,jmax),z=[av*scale,bv*scale],front=av>=bv?0:1,top=cornerMode===1;
- const pt=(x,d,h=0)=>[260+(top?x*.98:x*.82-side*d*.64),top?196+d*.73:197+side*x*.15+d*.37+h];
- const face=(x,g)=>z[g]+(x< -45?-.0009*(x+45)**2:0);
- const curve=(g,offset=0,h=0,neutral=false)=>Array.from({length:37},(_,l)=>{let x=(g?1:-1)*l*5;return pt(x,face(x,g)+offset-(neutral?z[g]:0),h)});
- const str=p=>p.map(v=>v.toFixed(2)).join(','),line=(points,attr)=>'<polyline points="'+points.map(str).join(' ')+'" fill="none" '+attr+'/>',poly=(points,fill,stroke='none')=>'<polygon points="'+points.map(str).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".85"/>',label=(x,y,msg,size=15,col='#1d383d')=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="bold" fill="'+col+'">'+msg+'</text>';
- let out='<svg viewBox="0 0 520 367" role="img" aria-label="A와 B 마감면 사이 단차 '+jf(gap)+' mm"><defs>';
- for(let g=0;g<2;g++){
- let colors=g?['#795135','#c99765','#a57043']:['#cbaa83','#ebd8bd','#b99a77'];
- out+='<linearGradient id="'+id+g+'">'+colors.map((c,j)=>'<stop offset="'+j/2+'" stop-color="'+c+'"/>').join('')+'</linearGradient>'
- }
- out+='</defs>';
- const H=75;
- for(let g of (side===1?[0,1]:[1,0])){
- const D=133+z[g],fg=curve(g),back=curve(g,-D),bot=curve(g,0,H),at=fg[0];
- if(!top&&g===front&&side===(g===0?1:-1)){
-  const depth=Math.abs(z[0]-z[1]);
-  if(depth>0.01){
-   out+=poly([at,pt(0,z[1-g]),pt(0,z[1-g],H),bot[0]],g?'#51311e':'#866649',g?'#3a2419':'#765a43');
-   for(let l=5;l<depth;l+=7)out+=line([pt(0,z[g]-l),pt(0,z[g]-l,H)],'stroke="'+(g?'#875b39':'#b59470')+'" stroke-width="2"')
-  }
- }
- if(!top&&side===(g===1?1:-1)){
-  let x=g?180:-180;
-  out+=poly([fg[36],back[36],pt(x,face(x,g)-D,H),bot[36]],g?'#58351f':'#997953',g?'#3e2415':'#725940')
- }
- if(!top){
- out+=poly(fg.concat(bot.slice().reverse()),'url(#'+id+g+')','#846746');
- for(let l=1;l<65;l++){
- let x=(g?1:-1)*l*2.74;
- out+=line([pt(x,face(x,g),1),pt(x+.65,face(x,g),H-2)],'stroke="#784526" stroke-opacity="'+(.05+.065*(1+Math.sin(l*18)))+'" stroke-width=".85"')
- }}
- out+=poly(fg.concat(back.slice().reverse()),g?'#e2bd90':'#eddec6',g?'#70472b':'#ac9476');
- for(let l=5;l<D;l+=8)out+=line(curve(g,-l),'stroke="'+(g?'#8b5e38':'#b3926b')+'" stroke-width="1.2" opacity=".65"');
- out+=poly(fg.concat(curve(g,-9).reverse()),shadeJ((g?bv:av)/jmax),'#536369');
- }
- for(let g=0;g<2;g++){
- out+=line(curve(g,0,0,true).slice(7),'stroke="#23393e" stroke-dasharray="5 4" stroke-width="1.6"');
- let x=g?93:-93,[xx,yy]=pt(x,face(x,g),top?0:40);if(top)yy=305;
- out+='<rect x="'+(xx-45)+'" y="'+(yy-17)+'" width="90" height="29" rx="6" fill="#fff" opacity=".92"/>'+label(xx,yy+3,g?'B 부재':'A 부재',16)
- }
- let ends=z.map(v=>pt(0,v)),marks=ends.map(([x,y])=>top?[x+53,y]:[x,y-74]);
- if(top)marks=ends.map(([x,y])=>[x+42,y]);
- ends.forEach(([x,y],n)=>{out+=line([[x,y],marks[n]],'stroke="#172f33" stroke-width="1.3" stroke-dasharray="3 2"');out+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="white" stroke="#172f33" stroke-width="1.8"/>'});
- out+=line(marks,'stroke="#122c32" stroke-width="2.4"');
- for(let [x,y] of marks)out+=line([[x-5,y-(top?0:5)],[x+5,y+(top?0:5)]],'stroke="#142c31" stroke-width="2"');
- const mid=[(marks[0][0]+marks[1][0])/2,(marks[0][1]+marks[1][1])/2];
- out+=line([[260,52],top?[302,65]:[260,63],mid],'stroke="#253f44" stroke-width="1.25"');
- out+='<rect x="156" y="9" width="208" height="44" rx="9" fill="#123e3b"/>'+label(260,38,'단차 '+jf(gap)+' mm',20,'white');
- const barWidth=gap/jgap*100;
- $('js'+i).innerHTML=out+'</svg><div class="gapTrack"><div style="width:'+barWidth+'%"></div></div><div class="gapTicks"><span>0</span><span>'+jf(jgap)+' mm</span></div>';
- const show=v=>Math.abs(v)<.0005?'기준면':jf(Math.abs(v))+' mm '+(v>0?'돌출':'후퇴');
- $('jr'+i).innerHTML='<b>A</b> '+show(av)+'　 ·　 <b>B</b> '+show(bv)
- })
-}
-function shadeJ(v){let c=[[21,54,138],[37,166,219],[220,233,227],[246,171,69],[189,39,41]],q=Math.min(3.99999,Math.max(0,2+2*v)),i=Math.floor(q);return 'rgb('+c[i].map((a,j)=>Math.round(a+(c[i+1][j]-a)*(q-i))).join(',')+')'}
+arrowField(c,p);c.beginPath();c.arc(...p(20,20),4,0,pi*2);c.fillStyle='white';c.fill();c.strokeStyle='#172f33';c.stroke();c.fillStyle='#35505a';c.font='bold 15px sans-serif';c.fillText('한 칸  ·  폭 '+clearX+' × 높이 '+Number(b.toFixed(1))+' mm',330,250)}
 
-function render(){updateJoint();
-$('tabs').innerHTML=data.map((d,i)=>'<button aria-pressed="'+(chosen===d)+'" class="'+(chosen===d?'on':'')+'" onclick="chosen=data['+i+'];render()">'+(i===0?'기존 9개 · 걸레받이 추가 보강':d.name)+'</button>').join('');
-$('jointTabs').innerHTML=$('tabs').innerHTML;
-draw('alt',chosen);paintWarp()}
+function arrowField(c,p){
+ for(let i of [10,30])for(let j of [9,20,31]){
+ let [x,y]=p(i,j);c.beginPath();c.moveTo(x,y-14-pressure*.22);c.lineTo(x,y-5);c.moveTo(x-4,y-11);c.lineTo(x,y-5);c.lineTo(x+4,y-11);
+ c.lineWidth=4;c.strokeStyle='#ffffffe0';c.stroke();c.lineWidth=2.1;c.strokeStyle='#12354d';c.stroke()}
+}
+function kg(d,h=0){
+ let z=d.z.filter(x=>x+12>=h).length;
+ return .0000006*((6*24*70+1220*4)*(2400-h)+1220*9*Math.max(0,2390-Math.max(60,h))+z*24*(77218.473-5*24*35))
+}
+function addLoads(id,d){
+ let div=document.createElement('div');div.className='mass';
+ div.innerHTML='<div class="row"><strong>약 '+kg(d).toFixed(1)+' kg</strong><b>자중 '+(kg(d)*9.81).toFixed(0)+' N</b></div><small>바닥 지지 · 높이별 누적 자중 ↓</small>'+[1800,1200,0].map((h,i)=>'<div class="bar"><span>'+['상부 1.8 m','중앙 1.2 m','바닥 0 m'][i]+'</span><i><em style="width:'+kg(d,h)/kg(base)*100+'%"></em></i><b>'+(kg(d,h)*9.81).toFixed(0)+' N</b></div>').join('');
+ $(id).appendChild(div);
+ $(id).querySelector('.plate figcaption').textContent='최대 휨 구간 · 한 칸 '+(pressure*clearX*d.b/1e6).toFixed(1)+' N'
+}
+function pick(i){chosen=data[i];render()}
+function render(){
+ $('tabs').innerHTML=data.map((d,i)=>'<button aria-pressed="'+(d===chosen)+'" class="'+(d===chosen?'on':'')+'" onclick="pick('+i+')">'+(i?d.name:'기존 9개 · 걸레받이 보강')+'</button>').join('');
+ $('total').innerHTML='<b>전체 면적 환산 '+(pressure*1.22*2.4).toFixed(1)+' N</b><small>전개폭 1.22 m × 높이 2.40 m</small>';
+ $('ticks').innerHTML=Array.from({length:6},(_,i)=>'<small>'+(scaleMax*i/5).toFixed(2)+'</small>').join('');
+ draw('alt',chosen);
+ let d=chosen,ex=d.pitch>396.001,delta=kg(base)-kg(d),mid=d.z.some(x=>Math.abs(x+12-1200)<.01);
+ $('verdict').innerHTML='<strong class="'+(ex?'note':'')+'">'+d.name+' · '+(ex?'기존 최대 간격 유지 불가':'기존 최대 간격 이내')+'</strong><p>9개 대비 '+(delta?delta.toFixed(1)+' kg 감소':'무게 동일')+'　·　최대 휨 '+(d.w>base.w?'+':'')+(d.w-base.w).toFixed(3)+' mm</p><p>'+(ex?'최대 간격이 기존보다 '+(d.pitch-396).toFixed(1)+' mm 넓습니다. ':'')+(mid?'중앙 이음선과 가로재 중심이 일치합니다.':'두 장 시공 시 중앙 이음선에 별도 받침 또는 배치 조정이 필요합니다.')+'</p><p><b>두 조건을 함께 만족하는 최소 수량은 균등 7개입니다.</b> 기존보다 2개 줄면서 최대 간격은 396 mm로 같습니다.</p>';
+ $('all').innerHTML=data.map((v,i)=>'<button onclick="pick('+i+')" class="'+(v===d?'on ':'')+(v.pitch>396.001?'bad':'')+'">'+v.n+'개<small>'+v.w.toFixed(3)+' mm</small><small>'+(v.pitch>396.001?'간격 초과':'간격 이내')+'</small></button>').join('')
+}
 setWidth(1220)
 </script></html>
-
-
-
-
