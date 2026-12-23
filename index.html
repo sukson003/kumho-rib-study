@@ -8,15 +8,15 @@ body{max-width:1380px}h1{margin-top:2px}.orbit{max-height:46vh}#tabs{margin:14px
 article{container-type:inline-size}.pair{grid-template-columns:61% 39%}.pair .wallWrap{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center}.wallWrap figcaption{grid-column:1/-1}.gravity{height:100%;position:relative;background:linear-gradient(#f2faf9,#d6ece8);border-radius:9px 0 0 9px;font-size:12px;line-height:1.25;color:#32625f}.gravity>strong{font-size:12px;position:absolute;top:3%;left:0;right:0}.gravity .level{display:flex;align-items:center;justify-content:space-between;position:absolute;left:4px;right:3px;transform:translateY(-50%);text-align:right}.level b{display:block;font-size:12px;white-space:nowrap}.level svg{width:23px;height:29px;flex-shrink:0}.gravity .level:last-child b{color:#073f3b}.pair .orbit{border-radius:0 9px 9px 0}.mass small{display:block;margin-top:4px}
 @container(max-width:500px){.pair{grid-template-columns:63% 37%}.pair .wallWrap{grid-template-columns:76px minmax(0,1fr)}.gravity .level{left:2px;right:2px}.level svg{width:18px;height:23px}.level b,.gravity,.gravity>strong{font-size:11px}.plate figcaption{font-size:12px}}
 @container(max-width:360px){.pair{grid-template-columns:1fr}.pair .plate{max-width:220px;margin:0 auto}.pair .orbit{max-height:320px}}
-</style>
+nav button{font-size:14px;padding:7px 10px}#tabs button:nth-last-child(-n+2){color:#923c19;background:#fff4eb}#tabs button.on:nth-last-child(-n+2){background:#923c19;color:white}</style>
 <h1>조립벽체 자중계산(가로 부재)</h1>
 <nav id="tabs"></nav>
 <div class="panel"><label>전면 누름 압력　<select id="q" onchange="pressure=+this.value;setWidth(width)"><option value="50">50 Pa</option><option value="100" selected>100 Pa</option><option value="150">150 Pa</option></select></label><div id="total"></div><div class="legend"><small>하지 합판 휨 (mm) · 공통 척도</small><div class="scale"></div><div class="row" id="ticks"></div></div></div>
 <div class="tools"><small>↓ 아래로 갈수록 위쪽 부재의 무게가 더해집니다. 벽체를 드래그해 회전할 수 있습니다.</small><button onclick="view(-19,29)">기본 시점</button><button onclick="view(0,0)">정면</button><button onclick="view(-18,75)">위에서 보기</button><button id="flat" onclick="flatMode=!flatMode;redraw()">전개도</button></div><main><article id="ref"></article><article id="alt"></article></main>
 
 <aside aria-live="polite" id="verdict"></aside>
-<div id="all" aria-label="수량별 최대 휨과 기존 최대 간격 대비 결과"></div>
-<small>‘제작 불가’는 이번 프로젝트에서 제외한 배치입니다. 비교 조건은 최대 중심 간격 396 mm 이하입니다. 보라색 점선은 높이 1,200 mm의 합판 이음선입니다. 색상은 휨의 크기를 나타내며 파손 여부를 뜻하지 않습니다.</small>
+<div id="all" aria-label="수량별 최대 휨과 현장 작업 가능 여부"></div>
+<small>현장 작업 기준은 5개 이상입니다. 작업 가능 여부와 구조 안전성 검토는 별개입니다. 보라색 점선은 높이 1,200 mm의 합판 이음선입니다. 색상은 휨의 크기를 나타내며 파손 여부를 뜻하지 않습니다.</small>
 <details open><summary>계산 방법과 적용 범위</summary>
 <p><b>누르는 힘과 휨</b>　압력(Pa) × 면적(㎡) ÷ 9.80665 = 누르는 힘(kgf). 화살표는 판을 수직으로 누르는 균일한 압력입니다. 한 칸은 폭 275 mm, 높이는 가로재 중심 간격에서 24 mm를 뺀 값입니다. 두께 4 mm 합판의 네 변이 단순지지된 것으로 보고 나비에 급수로 중앙 휨을 구했습니다. 탄성계수 5,000 MPa, 포아송비 0.30을 적용한 등방성 평판 근사입니다.</p>
 <p><b>모듈 무게</b>　골조와 판재의 부피에 밀도 600 kg/㎥를 곱한 추정 질량입니다. A형 1개에 세로재 5개와 연결재 1개(24 × 70 × 2,400 mm), 가로재 1개당 순면적 0.07722 ㎡와 두께 24 mm를 적용하고 세로재 맞홈 5곳씩을 뺐습니다. 판재는 전개폭 1,220 mm, 하지 4T × 높이 2,400 mm, 마감 9T × 높이 2,330 mm입니다. 철물·접착제·걸레받이 마감은 제외했습니다.</p>
@@ -29,15 +29,16 @@ const $=s=>document.getElementById(s),ns=[
 ['균등 7개',[0,396,792,1188,1584,1980,2376]],
 ['균등 6개',[0,475.2,950.4,1425.6,1900.8,2376]],
 ['균등 5개',[0,594,1188,1782,2376]],
-['균등 4개 (제작 불가)',[0,792,1584,2376]],
-['균등 3개 (제작 불가)',[0,1188,2376]]
+['균등 4개',[0,792,1584,2376]],
+['균등 3개',[0,1188,2376]]
 ],pi=Math.PI;
-let pressure=100,scaleMax=.25;let width=1220,dx=299,clearX=275;function model([name,z]){let n=z.length;
+let pressure=100,scaleMax=.25;let width=1220,dx=299,clearX=275;function workLabel(n){return n>=5?"작업 가능":"작업 불가"}
+function model([name,z]){let n=z.length;
 let pitch=Math.max(...z.slice(1).map((h,i)=>h-z[i])),b=pitch-24,D=5000*64/10.92,F=Array.from({length:41},()=>new Float64Array(41));
 for(let i=1;i<40;i+=2)for(let j=1;j<40;j+=2){
 let a=(16*pressure/1e6)/(pi**6*D*i*j*((i/clearX)**2+(j/b)**2)**2);
 for(let x=0;x<=40;x++){let v=a*Math.sin(i*pi*x/40);for(let y=0;y<=40;y++)F[x][y]+=v*Math.sin(j*pi*y/40)}}
-return {name,z,n,pitch,b,F,w:F[20][20]}}
+return {name:name+" ("+workLabel(n)+")",z,n,pitch,b,F,w:F[20][20]}}
 let data=[],base,chosen,cache=new Map();
 function tile(g){
 let key=g.toFixed(5);if(cache.has(key))return cache.get(key);
@@ -138,13 +139,13 @@ function addLoads(id,d){
 }
 function pick(i){chosen=data[i];render()}
 function render(){
- $('tabs').innerHTML=data.map((d,i)=>'<button aria-pressed="'+(d===chosen)+'" class="'+(d===chosen?'on':'')+'" onclick="pick('+i+')">'+(i?d.name:'기존 9개 · 걸레받이 보강')+'</button>').join('');
+ $('tabs').innerHTML=data.map((d,i)=>'<button aria-pressed="'+(d===chosen)+'" class="'+(d===chosen?'on':'')+'" onclick="pick('+i+')">'+(i?d.name:d.name+' · 걸레받이 보강')+'</button>').join('');
  $('total').innerHTML='<b>전체 누르는 힘 약 '+(pressure*1.22*2.4/9.80665).toFixed(1)+' kgf</b><small>1 kgf는 1 kg 물체의 무게에 해당합니다.</small>';
  $('ticks').innerHTML=Array.from({length:6},(_,i)=>'<small>'+(scaleMax*i/5).toFixed(2)+'</small>').join('');
  draw('alt',chosen);
  let d=chosen,ex=d.pitch>396.001,delta=kg(base)-kg(d),mid=d.z.some(x=>Math.abs(x+12-1200)<.01);
- $('verdict').innerHTML='<strong class="'+(ex?'note':'')+'">'+d.name+' · '+(ex?'기존 최대 간격 유지 불가':'기존 최대 간격 이내')+'</strong><p>9개 대비 '+(delta?delta.toFixed(1)+' kg 감소':'무게 동일')+'　·　최대 휨 '+(d.w>base.w?'+':'')+(d.w-base.w).toFixed(3)+' mm</p><p>'+(ex?'최대 간격이 기존보다 '+(d.pitch-396).toFixed(1)+' mm 넓습니다. ':'')+(mid?'중앙 이음선과 가로재 중심이 일치합니다.':'두 장 시공 시 중앙 이음선에 별도 받침 또는 배치 조정이 필요합니다.')+'</p><p><b>두 조건을 함께 만족하는 최소 수량은 균등 7개입니다.</b> 기존보다 2개 줄면서 최대 간격은 396 mm로 같습니다.</p>';
- $('all').innerHTML=data.map((v,i)=>'<button onclick="pick('+i+')" class="'+(v===d?'on ':'')+(v.pitch>396.001?'bad':'')+'">'+v.n+'개<small>'+v.w.toFixed(3)+' mm</small><small>'+(v.n<=4?'제작 불가':v.pitch>396.001?'간격 초과':'간격 이내')+'</small></button>').join('')
+ $('verdict').innerHTML='<strong class="'+(d.n<5?'note':'')+'">'+d.name+'</strong><p>9개 대비 '+(delta?delta.toFixed(1)+' kg 감소':'무게 동일')+'　·　최대 휨 '+(d.w>base.w?'+':'')+(d.w-base.w).toFixed(3)+' mm</p><p>'+(ex?'최대 간격이 기존보다 '+(d.pitch-396).toFixed(1)+' mm 넓습니다. ':'')+(mid?'중앙 이음선과 가로재 중심이 일치합니다.':'두 장 시공 시 중앙 이음선에 별도 받침 또는 배치 조정이 필요합니다.')+'</p>';
+ $('all').innerHTML=data.map((v,i)=>'<button onclick="pick('+i+')" class="'+(v===d?'on ':'')+(v.n<5?'bad':'')+'">'+v.n+'개<small>'+v.w.toFixed(3)+' mm</small><small>'+workLabel(v.n)+'</small></button>').join('')
 }
 setWidth(1220)
 </script></html>
