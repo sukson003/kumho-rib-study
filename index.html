@@ -33,7 +33,7 @@ aside{background:#1d3430;color:#edfff9}aside p{color:#d3e5e1}
 <div class="heading"><div class="brand"><div class="logo-frame"><img class="wordmark" src="https://a.storyblok.com/f/291807064752689/df371c757e/logo-dark.png" alt="KUKBO DESIGN" referrerpolicy="no-referrer"></div><h1>조립벽체 자중계산(가로 부재)</h1></div><div class="legend"><small id="colorTitle"></small><div class="scale"></div><div class="row" id="ticks"></div></div></div>
 <nav id="tabs"></nav>
 <div class="panel"><label>상단 전면 압력　<select id="q" onchange="pressure=+this.value;setWidth(width)"><option value="50">50 Pa</option><option value="100" selected>100 Pa</option><option value="150">150 Pa</option></select></label><label>압력 분포　<select id="grad" onchange="gradient=+this.value;setWidth(width)"><option value="0.1" selected>하단 +10% (가정)</option><option value="0">상하 균일</option></select></label><div id="total"></div></div>
-<div class="tools"><button onclick="view(-19,29)">기본 시점</button><button onclick="view(0,0)">정면</button><button onclick="view(-18,75)">위에서 보기</button><button id="flat" onclick="flatMode=!flatMode;redraw()">전개도</button></div><main><article id="ref"></article><article id="alt"></article></main>
+<div class="tools"><button onclick="view(-34,29)">기본 시점</button><button onclick="view(0,0)">정면</button><button onclick="view(-18,75)">위에서 보기</button><button id="flat" onclick="flatMode=!flatMode;redraw()">전개도</button></div><main><article id="ref"></article><article id="alt"></article></main>
 
 <aside aria-live="polite" id="verdict"></aside>
 <div id="all" aria-label="수량별 최대 휨과 현장 작업 가능 여부"></div>
@@ -94,7 +94,7 @@ data=ns.map(model);base=data[0];chosen=data[idx];
 render()
 }
 function color(v){let p=Math.min(ramp.length-1.00001,Math.max(0,v/scaleMax*(ramp.length-1))),i=Math.floor(p);return 'rgb('+[1,3,5].map(j=>Math.round(parseInt(ramp[i].slice(j,j+2),16)*(1-p+i)+parseInt(ramp[i+1].slice(j,j+2),16)*(p-i))).join(',')+')'}
-let yaw=-19,tilt=29,flatMode=false,views={};
+let yaw=-34,tilt=29,flatMode=false,views={};
 function view(a,b){flatMode=false;yaw=Math.min(65,Math.max(-85,a));tilt=Math.min(82,Math.max(-18,b));redraw()}
 function redraw(){
  $('flat').textContent=flatMode?'곡면 보기':'전개도';
@@ -115,6 +115,12 @@ function prepareWall(id,d,regions){
  let step=d.z[i]-d.z[i-1];
  for(let k=0;k<4;k++)t.drawImage(tile(d.cells[i-1]),24+k*dx,2400-d.z[i],clearX,step-24)
  }
+ for(const x of [0,width-24]){
+ const wood=t.createLinearGradient(x,0,x+24,0);
+ for(const [p,c] of [[0,'#89562f'],[.14,'#fff1ce'],[.45,'#edc98e'],[.8,'#c99255'],[1,'#784626']])wood.addColorStop(p,c);
+ t.fillStyle=wood;t.fillRect(x,0,24,2400);
+ t.fillStyle='#17111988';t.fillRect(x===0?24:x-5,0,5,2400)
+ }
  t.strokeStyle='white';t.lineWidth=9;t.setLineDash([36,18]);t.beginPath();t.moveTo(0,1200);t.lineTo(width,1200);t.stroke();t.lineWidth=5;t.strokeStyle='#682582';t.stroke();
  t.setLineDash([]);t.fillStyle='white';t.strokeStyle='#113648';t.beginPath();t.arc(12+dx*1.5,2400-regions[0],24,0,pi*2);t.fill();t.stroke();
  views[id]=()=>{
@@ -129,7 +135,7 @@ function prepareWall(id,d,regions){
  const p=pts[i],l=v[Math.max(i-1,0)],r=v[Math.min(i+1,v.length-1)],xx=r[0]-l[0],zz=r[2]-l[2],len=Math.hypot(xx,zz);
  const ex=-zz/len*70*k,ey=-xx/len*70*k*sb;
  if(Math.abs(ex)<.1)continue;
- layerEdge(ctx,p,[p[0],p[1]+H*k],ex,ey,['#e7c79b','#aa8057','#d6b182','#b7895f','#e4bd8d']);
+ layerEdge(ctx,p,[p[0],p[1]+H*k],ex,ey,['#ffe2b3','#b47c49','#a87041','#996036','#87502b','#643c23']);
  }
  for(let [p,q] of strips){
  let dx=q[0]-p[0],dy=q[1]-p[1],dw=q[3]-p[3];
@@ -142,6 +148,13 @@ function prepareWall(id,d,regions){
  if(!flatMode&&Math.abs(sb)>.01){
  let cap=pts.map((p,i)=>{let l=v[Math.max(i-1,0)],r=v[Math.min(i+1,v.length-1)],xx=r[0]-l[0],zz=r[2]-l[2],len=Math.hypot(xx,zz);return [p[0]-zz/len*70*k,p[1]-xx/len*70*k*sb]});
  let dy=sb>0?0:H*k;ctx.beginPath();pts.forEach(p=>ctx.lineTo(p[0],p[1]+dy));cap.reverse().forEach(p=>ctx.lineTo(p[0],p[1]+dy));ctx.closePath();ctx.fillStyle='#e4cca6';ctx.fill();ctx.strokeStyle='#946e43';ctx.lineWidth=1.5;ctx.stroke()
+ cap.reverse();
+ for(const i of [0,pts.length-1]){
+ const j=i===0?1:i-1,u=24/Math.abs(pts[j][3]-pts[i][3]);
+ const edge=arr=>[arr[i][0]+u*(arr[j][0]-arr[i][0]),arr[i][1]+u*(arr[j][1]-arr[i][1])];
+ ctx.beginPath();for(const pt of [pts[i],edge(pts),edge(cap),cap[i]])ctx.lineTo(pt[0],pt[1]+dy);
+ ctx.closePath();ctx.fillStyle='#f6d599';ctx.strokeStyle='#76461e';ctx.fill();ctx.stroke()
+ }
  }
  $('cap'+id).hidden=!flatMode; $('cap'+id).textContent=flatMode?'전개도 · '+width+' mm':''
  };
@@ -156,7 +169,8 @@ function layerEdge(c,a,b,dx,dy,tones){
  c.save();
  c.beginPath();
  c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineTo(b[0]+dx,b[1]+dy);c.lineTo(a[0]+dx,a[1]+dy);c.closePath();
- let g=c.createLinearGradient(a[0],a[1],a[0]+dx,a[1]+dy);
+ const vx=b[0]-a[0],vy=b[1]-a[1],f=(dx*vx+dy*vy)/(vx*vx+vy*vy);
+ let g=c.createLinearGradient(a[0],a[1],a[0]+dx-f*vx,a[1]+dy-f*vy);
  for(let i=0;i<tones.length;i++){g.addColorStop(i/tones.length,tones[i]);g.addColorStop((i+1)/tones.length,tones[i])}
  c.fillStyle=g;c.fill();c.lineWidth=1.2;c.strokeStyle='#745336';c.stroke();c.restore()
 }
@@ -169,8 +183,8 @@ let regions=[d.mid];
 prepareWall(id,d,regions);addLoads(id,d);
 c.clearRect(0,0,500,278);let p=(i,j)=>[330+(j/40-.5)*b*Math.min(.4,208/b)+(i/40-.5)*clearX*.30,131-(i/40-.5)*clearX*.40+(j/40-.5)*b*Math.min(.08,42/b)+F[i][j]*78];
 // The plywood thickness is exaggerated in the detail view only.
-layerEdge(c,p(0,0),p(0,40),0,18,['#eccb96','#ad7c51','#d8ad79','#a67749','#e6c28b']);
-layerEdge(c,p(0,40),p(40,40),0,18,['#b0855b','#765035','#a4784e','#795539','#b38454']);
+layerEdge(c,p(0,0),p(0,40),0,22,['#ffe5b6','#96633d','#dfad70','#90542d','#e7bb80']);
+layerEdge(c,p(0,40),p(40,40),0,22,['#bf8a55','#643d24','#a16a3a','#59351e','#b57e49']);
 for(let i=39;i>=0;i--)for(let j=0;j<40;j++){
 c.beginPath();c.moveTo(...p(i,j));c.lineTo(...p(i+1,j));c.lineTo(...p(i+1,j+1));c.lineTo(...p(i,j+1));c.closePath();c.fillStyle=c.strokeStyle=color(paintValue((F[i][j]+F[i+1][j+1])/2,d.q));c.lineWidth=.85;c.fill();c.stroke()}
 c.strokeStyle='#102b4966';c.lineWidth=.7;for(let i=0;i<=40;i+=5)for(let flip of [0,1]){c.beginPath();for(let j=0;j<=40;j++)c.lineTo(...(flip?p(j,i):p(i,j)));c.stroke()}
