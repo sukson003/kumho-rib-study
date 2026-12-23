@@ -39,7 +39,7 @@ aside{background:#1d3430;color:#edfff9}aside p{color:#d3e5e1}
 <div id="all" aria-label="수량별 최대 휨과 현장 작업 가능 여부"></div>
 
 <details><summary>계산 방법과 적용 범위</summary><p>기존 9개는 걸레받이 보강으로 하단 두 줄이 50 mm 간격입니다. 균등 8개는 최대 간격이 396 mm에서 339.4 mm로 줄어 같은 전면 압력에서 최대 휨이 작아집니다. 현장 와리 기준은 가로재 5개 이상이며 마감 허용 휨은 미정입니다. 휨은 합판이 면에 수직으로 밀린 거리이며 습기 팽창량과 이음부 단차는 계산하지 않습니다.</p>
-<p><b>누르는 힘과 휨</b>　압력(Pa) × 면적(㎡) ÷ 9.80665 = 누르는 힘(kgf). 각 칸에는 중심 높이의 압력을 적용합니다. 상·하부 휨은 칸 중심이 1,200 mm보다 높거나 낮은 구간별 최댓값이며, 정중앙 칸은 전체 최대 휨에만 포함합니다. 한 칸은 폭 275 mm, 높이는 가로재 중심 간격에서 24 mm를 뺀 값입니다. 두께 4 mm 합판의 네 변이 단순지지된 것으로 보고 나비에 급수로 중앙 휨을 구했습니다. 탄성계수 5,000 MPa, 포아송비 0.30을 적용한 등방성 평판 근사입니다.</p>
+<p><b>누르는 힘과 휨</b>　압력(Pa) × 면적(㎡) ÷ 9.80665 = 누르는 힘(kgf). 각 칸에는 중심 높이의 압력을 적용합니다. 한 칸은 폭 275 mm, 높이는 가로재 중심 간격에서 24 mm를 뺀 값입니다. 두께 4 mm 합판의 네 변이 단순지지된 것으로 보고 나비에 급수로 중앙 휨을 구했습니다. 탄성계수 5,000 MPa, 포아송비 0.30을 적용한 등방성 평판 근사입니다.</p>
 <p><b>모듈 무게</b>　골조와 판재의 부피에 밀도 600 kg/㎥를 곱한 추정 질량입니다. A형 1개에 세로재 5개와 연결재 1개(24 × 70 × 2,400 mm), 가로재 1개당 순면적 0.07722 ㎡와 두께 24 mm를 적용하고 세로재 맞홈 5곳씩을 뺐습니다. 판재는 전개폭 1,220 mm, 하지 4T × 높이 2,400 mm, 마감 9T × 높이 2,330 mm입니다. 철물·접착제·걸레받이 마감은 제외했습니다.</p>
 <p><b>아래로 전달되는 힘</b>　바닥 지지 조건에서 각 높이 위에 있는 부재의 질량(kg)을 합산해 표준중력 기준 하중(kgf)으로 표시합니다. 가로재는 중심 높이에 집중시켰습니다. 화살표의 굵기와 농도는 누적 자중을 나타냅니다. 이 힘은 전면 압력과 방향이 달라 합판 휨에 더하지 않았습니다.</p>
 </details>
@@ -207,7 +207,7 @@ function gravity(d){
 }
 function addLoads(id,d){
  let div=document.createElement('div');div.className='mass';
- div.innerHTML='<div class="row split"><span>상부 최대 휨 <b>'+d.top.toFixed(2)+' mm</b></span><span>하부 최대 휨 <b>'+d.bottom.toFixed(2)+' mm</b></span><span class="moreBend">'+(Math.abs(d.bottom-d.top)<1e-9?'상·하부 최대 휨 동일':Math.abs(d.bottom-d.top)<.005?'상·하부 차이 0.01 mm 미만':(d.bottom>d.top?'하부가 ':'상부가 ')+Math.abs(d.bottom-d.top).toFixed(2)+' mm 더 휨')+'</span></div><div class="row"><strong>모듈 무게 약 '+kg(d).toFixed(1)+' kg</strong><b>바닥 지지 하중 '+kg(d).toFixed(1)+' kgf</b></div>';
+ div.innerHTML='<div class="row"><strong>모듈 무게 약 '+kg(d).toFixed(1)+' kg</strong><b>바닥 지지 하중 '+kg(d).toFixed(1)+' kgf</b></div>';
  $(id).appendChild(div);
  $(id).querySelector('.plate figcaption').textContent='최대 휨 구간 · 한 칸 '+(d.q*clearX*d.b/1e6/9.80665).toFixed(2)+' kgf'
 }
