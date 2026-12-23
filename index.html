@@ -194,7 +194,7 @@ function layerEdge(c,a,b,dx,dy,tones){
 }
 function draw(id,d){
 let {n,pitch,b,F,w}=d;
-$(id).innerHTML='<div class="row"><strong>'+d.name+'</strong><b>최대 휨 '+w.toFixed(2)+' mm</b></div><div class="pair"><figure class="wallWrap">'+gravity(d)+'<canvas class="orbit" id="wall'+id+'" width="560" height="800" tabindex="0" aria-label="A형 벽체 · 방향키로 회전"></canvas><figcaption id="cap'+id+'" hidden></figcaption></figure><figure class="plate"><canvas width="1000" height="556"  role="img" aria-label="'+n+'개 배치와 변위 분포"></canvas><figcaption>최대 휨 구간 · 확대</figcaption></figure></div><div class="row"><span>가로재 최대 간격 <b>'+Number(pitch.toFixed(1))+' mm</b></span><span>최대 빈 높이 <b>'+Number(b.toFixed(1))+' mm</b></span></div>';
+$(id).innerHTML='<div class="row"><strong>'+d.name+'</strong><b>최대 휨 '+w.toFixed(2)+' mm</b></div><div class="pair"><figure class="wallWrap">'+gravity(d)+'<canvas class="orbit" id="wall'+id+'" width="560" height="800" tabindex="0" aria-label="A형 벽체 · 방향키로 회전"></canvas><figcaption id="cap'+id+'" hidden></figcaption></figure><figure class="plate"><canvas width="1000" height="556"  role="img" aria-label="'+n+'개 배치와 변위 분포"></canvas></figure></div><div class="row"><span>가로재 최대 간격 <b>'+Number(pitch.toFixed(1))+' mm</b></span><span>최대 빈 높이 <b>'+Number(b.toFixed(1))+' mm</b></span></div>';
 let c=$(id).querySelector('.plate canvas').getContext('2d');c.scale(2,2);c.textAlign='center';c.font='14px Pretendard,sans-serif';c.fillStyle='#d7e0e1';c.fillText('H 2,400',61,26);
 let gap=d.z.slice(1).map((h,i)=>h-d.z[i]),y=42+(2376-d.z[gap.indexOf(pitch)+1])*.09;
 let regions=[d.mid];
@@ -227,7 +227,7 @@ function addLoads(id,d){
  let div=document.createElement('div');div.className='mass';
  div.innerHTML='<div class="row"><strong>모듈 무게 약 '+kg(d).toFixed(1)+' kg</strong><b>바닥 지지 하중 '+kg(d).toFixed(1)+' kgf</b></div>';
  $(id).appendChild(div);
- $(id).querySelector('.plate figcaption').textContent='최대 휨 구간 · 한 칸 '+(d.q*clearX*d.b/1e6/9.80665).toFixed(2)+' kgf'
+
 }
 function pick(i){if(chosen===data[i])return;chosen=data[i];render()}
 function finishView(d){
