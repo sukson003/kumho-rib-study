@@ -29,24 +29,18 @@ small,p,.pair figcaption,.plate figcaption{color:#c2cbcd}
 aside{background:#1d3430;color:#edfff9}aside p{color:#d3e5e1}
 .scale{box-shadow:0 0 0 1px #ffffff22}
 }
-.mdf{margin-top:14px;border-block:1px solid #53605f;padding:10px 0}.mdf input{width:82px;padding:4px 6px}.mdf p{margin:5px 0;font-size:14px}.mdf summary{cursor:pointer;font-size:14px}.mdf a{color:inherit}.mdf label{font-size:14px}.mdf strong{font-size:17px}</style>
+</style>
 <div class="heading"><div class="brand"><div class="logo-frame"><img class="wordmark" src="https://a.storyblok.com/f/291807064752689/df371c757e/logo-dark.png" alt="KUKBO DESIGN" referrerpolicy="no-referrer"></div><h1>조립벽체 자중계산(가로 부재)</h1></div><div class="legend"><small id="colorTitle"></small><div class="scale"></div><div class="row" id="ticks"></div></div></div>
 <nav id="tabs"></nav>
 <div class="panel"><label>상단 전면 압력　<select id="q" onchange="pressure=+this.value;setWidth(width)"><option value="50">50 Pa</option><option value="100" selected>100 Pa</option><option value="150">150 Pa</option></select></label><label>압력 분포　<select id="grad" onchange="gradient=+this.value;setWidth(width)"><option value="0.1" selected>하단 +10% (가정)</option><option value="0">상하 균일</option></select></label><div id="total"></div></div>
 <div class="tools"><button onclick="view(-34,29)">기본 시점</button><button onclick="view(0,0)">정면</button><button onclick="view(-18,75)">위에서 보기</button><button id="flat" onclick="flatMode=!flatMode;redraw()">전개도</button></div><main><article id="ref"></article><article id="alt"></article></main>
 
-<div class="mdf"><div class="row"><strong>전면 MDF 9T · 취부 검토</strong><label>밀도 <input id="rho" type="number" min="1" max="2000" step="any" value="750" required onchange="if(this.checkValidity()){rho=Number(this.value);renderMass()}else{this.reportValidity();this.value=rho}"> kg/m³</label></div>
-<p id="added"></p><p class="note">MDF 취부 판정 보류 · 최소 굽힘 반경과 접착·체결 강도 미확인</p>
-<details><summary>곡면과 고정부 확인 사항</summary>
-<p>원본 모델의 곡선은 R193과 R206 mm입니다. 실제 MDF가 닿는 면의 최소 반경을 도면에서 확인하세요. <a href="https://neatconcepts.com/flexible-products.htm" target="_blank" rel="noopener">Neatform 9T 홈가공 제품</a>의 참고 최소 반경은 200 mm입니다. 접착면이 R193이라면 이 값보다 7 mm 작습니다. 일반 MDF에는 이 수치를 적용할 수 없습니다.</p>
-<p>목공본드 도포 범위와 제품 성능, 타카 규격·수량·골조 관입 깊이, 하단 받침이 미확정입니다. 실제 마감으로 가장 좁은 곡면을 제작해 양생 후 고정틀을 풀고 들뜸·균열·처짐과 습도 변화 후 이음 단차를 확인하세요.</p>
-<p>마감 크기 1,220 × 2,330 × 9 mm. <a href="https://mdf-info.eu/general/manufacturing-of-mdf" target="_blank" rel="noopener">표준 MDF 참고 밀도</a> 750 kg/m³를 적용했습니다. 홈가공 제품은 가공 후 실중량 기준으로 환산하세요.</p></details></div>
 <aside aria-live="polite" id="verdict"></aside>
 <div id="all" aria-label="수량별 최대 휨과 현장 작업 가능 여부"></div>
 
 <details><summary>계산 방법과 적용 범위</summary><p>기존 9개는 걸레받이 보강으로 하단 두 줄이 50 mm 간격입니다. 균등 8개는 최대 간격이 396 mm에서 339.4 mm로 줄어 같은 전면 압력에서 최대 휨이 작아집니다. 현장 와리 기준은 가로재 5개 이상이며 마감 허용 휨은 미정입니다. 휨은 합판이 면에 수직으로 밀린 거리이며 습기 팽창량과 이음부 단차는 계산하지 않습니다.</p>
 <p><b>누르는 힘과 휨</b>　압력(Pa) × 면적(㎡) ÷ 9.80665 = 누르는 힘(kgf). 하단 +10%는 전면 압력이 위에서 아래로 선형 증가한다고 설정한 비교 조건입니다. 자중이나 실측에서 얻은 증가율이 아닙니다. 각 칸에는 중심 높이의 압력을 적용합니다. 상·하부 휨은 칸 중심이 1,200 mm보다 높거나 낮은 구간별 최댓값이며, 정중앙 칸은 전체 최대 휨에만 포함합니다. 한 칸은 폭 275 mm, 높이는 가로재 중심 간격에서 24 mm를 뺀 값입니다. 두께 4 mm 합판의 네 변이 단순지지된 것으로 보고 나비에 급수로 중앙 휨을 구했습니다. 탄성계수 5,000 MPa, 포아송비 0.30을 적용한 등방성 평판 근사입니다.</p>
-<p><b>모듈 무게</b>　골조와 하지 합판은 600 kg/m³, 전면 MDF는 입력한 밀도를 적용합니다. A형 1개에 세로재 5개와 연결재 1개(24 × 70 × 2,400 mm), 가로재 1개당 순면적 0.07722 ㎡와 두께 24 mm를 적용하고 세로재 맞홈 5곳씩을 뺐습니다. 판재는 전개폭 1,220 mm, 하지 4T × 높이 2,400 mm, 마감 9T × 높이 2,330 mm입니다. 철물·접착제·걸레받이 마감은 제외했습니다.</p>
+<p><b>모듈 무게</b>　골조와 판재의 부피에 밀도 600 kg/㎥를 곱한 추정 질량입니다. A형 1개에 세로재 5개와 연결재 1개(24 × 70 × 2,400 mm), 가로재 1개당 순면적 0.07722 ㎡와 두께 24 mm를 적용하고 세로재 맞홈 5곳씩을 뺐습니다. 판재는 전개폭 1,220 mm, 하지 4T × 높이 2,400 mm, 마감 9T × 높이 2,330 mm입니다. 철물·접착제·걸레받이 마감은 제외했습니다.</p>
 <p><b>아래로 전달되는 힘</b>　바닥 지지 조건에서 각 높이 위에 있는 부재의 질량(kg)을 합산해 표준중력 기준 하중(kgf)으로 표시합니다. 가로재는 중심 높이에 집중시켰습니다. 화살표의 굵기와 농도는 누적 자중을 나타냅니다. 이 힘은 전면 압력과 방향이 달라 합판 휨에 더하지 않았습니다.</p>
 </details>
 <script>
@@ -201,12 +195,9 @@ function arrowField(c,p,q){
  let [x,y]=p(i,j);c.beginPath();c.moveTo(x,y-14-q*.22);c.lineTo(x,y-5);c.moveTo(x-4,y-11);c.lineTo(x,y-5);c.lineTo(x+4,y-11);
  c.lineWidth=4;c.strokeStyle='#ffffffe0';c.stroke();c.lineWidth=2.1;c.strokeStyle='#12354d';c.stroke()}
 }
-let rho=750;
-function mdf(h=0){return rho*1220*9*Math.max(0,2390-Math.max(60,h))/1e9}
-function renderMass(){draw('ref',base);render()}
 function kg(d,h=0){
  let z=d.z.filter(x=>x+12>=h).length;
- return mdf(h)+.0000006*((6*24*70+1220*4)*(2400-h)+z*24*(77218.473-5*24*35))
+ return .0000006*((6*24*70+1220*4)*(2400-h)+1220*9*Math.max(0,2390-Math.max(60,h))+z*24*(77218.473-5*24*35))
 }
 function gravity(d){
  return '<div class="gravity"><strong>누적 자중</strong>'+[1800,1200,600,0].map((h,i)=>{
@@ -216,13 +207,12 @@ function gravity(d){
 }
 function addLoads(id,d){
  let div=document.createElement('div');div.className='mass';
- div.innerHTML='<div class="row split"><span>상부 최대 휨 <b>'+d.top.toFixed(2)+' mm</b></span><span>하부 최대 휨 <b>'+d.bottom.toFixed(2)+' mm</b></span><span class="moreBend">'+(Math.abs(d.bottom-d.top)<1e-9?'상·하부 최대 휨 동일':Math.abs(d.bottom-d.top)<.005?'상·하부 차이 0.01 mm 미만':(d.bottom>d.top?'하부가 ':'상부가 ')+Math.abs(d.bottom-d.top).toFixed(2)+' mm 더 휨')+'</span></div><div class="row"><strong>MDF 취부 전후 '+(kg(d)-mdf()).toFixed(1)+' → '+kg(d).toFixed(1)+' kg</strong><b>바닥 지지 하중 '+kg(d).toFixed(1)+' kgf</b></div>';
+ div.innerHTML='<div class="row split"><span>상부 최대 휨 <b>'+d.top.toFixed(2)+' mm</b></span><span>하부 최대 휨 <b>'+d.bottom.toFixed(2)+' mm</b></span><span class="moreBend">'+(Math.abs(d.bottom-d.top)<1e-9?'상·하부 최대 휨 동일':Math.abs(d.bottom-d.top)<.005?'상·하부 차이 0.01 mm 미만':(d.bottom>d.top?'하부가 ':'상부가 ')+Math.abs(d.bottom-d.top).toFixed(2)+' mm 더 휨')+'</span></div><div class="row"><strong>모듈 무게 약 '+kg(d).toFixed(1)+' kg</strong><b>바닥 지지 하중 '+kg(d).toFixed(1)+' kgf</b></div>';
  $(id).appendChild(div);
  $(id).querySelector('.plate figcaption').textContent='최대 휨 구간 · 한 칸 '+(d.q*clearX*d.b/1e6/9.80665).toFixed(2)+' kgf'
 }
 function pick(i){if(chosen===data[i])return;chosen=data[i];render()}
 function render(){
- $('added').innerHTML='<b>MDF 한 면 +'+mdf().toFixed(1)+' kg</b>　모듈 무게에 포함 · 휨은 4T 하지 합판만 계산';
  $('tabs').innerHTML=data.map((d,i)=>'<button aria-pressed="'+(d===chosen)+'" class="'+(d===chosen?'on':'')+'" onclick="pick('+i+')">'+(i?d.name+(i>4?' (작업 불가)':''):d.name+' · 걸레받이 보강')+'</button>').join('');
  const force=(pressure*(1+gradient/2)*1.22*2.4/9.80665).toFixed(1);
  $('total').innerHTML='<b>벽 전면을 누르는 힘 약 '+force+' kgf</b><small>약 '+force+' kg짜리 물체의 무게만큼 벽 전체를 옆에서 누릅니다.</small><small>'+(gradient?'아래쪽은 위쪽보다 10% 더 세게 누릅니다.':'위아래를 같은 세기로 누릅니다.')+' 벽 자체 무게는 따로 계산합니다.</small>';
@@ -230,7 +220,7 @@ function render(){
  draw('alt',chosen);
  let d=chosen,delta=kg(base)-kg(d),mid=d.z.some(x=>Math.abs(x+12-1200)<.01);
  if(d.n<5)$('verdict').innerHTML='<strong class="note">'+d.name+' · 작업 불가</strong>　현장 합판 온장 와리 기준 이탈';
- else $('verdict').innerHTML='<strong class="'+(d.n<5?'note':'')+'">'+d.name.split(' (')[0]+' · 가로재 배치 '+workLabel(d.n)+'</strong><p>9개 대비 '+(delta?delta.toFixed(1)+' kg 감소':'무게 동일')+'　·　최대 휨 '+(Math.abs(d.w-base.w)<1e-9?'동일':Math.abs(d.w-base.w)<.005?'차이 0.01 mm 미만':(d.w>base.w?'+':'')+(d.w-base.w).toFixed(2)+' mm')+'</p><p>'+ (d.n===5?'가로재 중심 간격 594 mm로 4칸을 균등하게 나누면 세 번째 가로재 중심이 높이 1,200 mm의 합판 이음선과 일치합니다.':mid?'중앙 이음선과 가로재 중심이 일치합니다.':'두 장 시공 시 중앙 이음선에 별도 받침 또는 배치 조정이 필요합니다.')+'</p>';
+ else $('verdict').innerHTML='<strong class="'+(d.n<5?'note':'')+'">'+d.name.split(' (')[0]+' · '+workLabel(d.n)+'</strong><p>9개 대비 '+(delta?delta.toFixed(1)+' kg 감소':'무게 동일')+'　·　최대 휨 '+(Math.abs(d.w-base.w)<1e-9?'동일':Math.abs(d.w-base.w)<.005?'차이 0.01 mm 미만':(d.w>base.w?'+':'')+(d.w-base.w).toFixed(2)+' mm')+'</p><p>'+ (d.n===5?'가로재 중심 간격 594 mm로 4칸을 균등하게 나누면 세 번째 가로재 중심이 높이 1,200 mm의 합판 이음선과 일치합니다.':mid?'중앙 이음선과 가로재 중심이 일치합니다.':'두 장 시공 시 중앙 이음선에 별도 받침 또는 배치 조정이 필요합니다.')+'</p>';
  $('all').innerHTML=data.map((v,i)=>'<button onclick="pick('+i+')" class="'+(v===d?'on ':'')+(v.n<5?'bad':'')+'">'+v.n+'개<small>'+v.w.toFixed(2)+' mm</small><small>'+workLabel(v.n)+'</small></button>').join('')
 }
 setWidth(1220)
