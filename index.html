@@ -34,7 +34,7 @@ aside{background:#1d3430;color:#edfff9}aside p{color:#d3e5e1}
 #finish h2{font-size:20px;margin:0}
 #finish .row{gap:8px}
 #finish .scale{background:linear-gradient(90deg,#22245e,#2542af,#1475db,#00b3ef,#00d8d1,#30c676,#9bdb3c,#ffea40,#ffad19,#ff6318,#ec222d,#a00046)}
-.finishGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.finishGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
 .finishGrid figure{margin:0;padding:14px;background:#24292d;color:#edf4f3;border-radius:8px;text-align:center}
 .finishGrid canvas{max-width:330px;margin:auto}
 .finishGrid b{font-size:23px;color:#80e2ce}
@@ -51,20 +51,12 @@ aside{background:#1d3430;color:#edfff9}aside p{color:#d3e5e1}
 <div id="all" aria-label="수량별 최대 휨과 현장 작업 가능 여부"></div>
 
 <section id="finish">
-<div class="row"><h2>마감 취부 전후 · <span id="fName"></span></h2><div class="legend"><small>전체 휨 (mm)</small><div class="scale"></div><div class="row"><small>0.00</small><small>0.14</small><small>0.28</small><small>0.42</small></div></div></div>
+<div class="row"><h2>마감 취부 전후 가압 시 휨 · <span id="fName"></span></h2><div class="legend"><small>가압 시 휨 (mm)</small><div class="scale"></div><div class="row"><small>0.00</small><small>0.14</small><small>0.28</small><small>0.42</small></div></div></div>
 <div class="finishGrid">
 <figure>취부 전<small>합판 4T</small><canvas id="fp0" width="600" height="310" aria-label="하지 합판 휨"></canvas><b id="fw0"></b></figure>
-<figure>2겹 · 층간 미끄럼 허용<small>합판 4T + MDF 9T</small><canvas id="fp1" width="600" height="310" aria-label="두 판이 밀착된 채 미끄러지는 경우"></canvas><b id="fw1"></b></figure>
-<figure>2겹 · 완전 접착<small>합판 4T + MDF 9T</small><canvas id="fp2" width="600" height="310" aria-label="완전 접착된 두 판의 휨"></canvas><b id="fw2"></b></figure>
+<figure>2겹 · 완전 접착<small>합판 4T + MDF 9T</small><canvas id="fp1" width="600" height="310" aria-label="완전 접착 후 가압에 따른 휨"></canvas><b id="fw1"></b></figure>
 </div>
-<p id="fCompare"></p>
-<small>평판 한 칸의 탄성 휨 비교입니다. 실제 곡면의 들뜸·이음부 단차와 마감 적합성은 미확인입니다.</small>
-<details><summary>2겹 계산 근거</summary>
-<p>선택한 배치에서 4T 합판이 가장 많이 휘는 칸을 기준으로 두 판이 네 변에서 함께 지지되고 같은 처짐을 갖는다고 보았습니다. 전면 압력과 지지 간격을 유지하고 휨강성에 반비례해 처짐을 계산했습니다. 색상과 변형 배율은 세 그림이 같습니다. 수치는 칸 중앙의 최대 휨입니다.</p>
-<p>탄성계수는 합판 5,000 MPa, 무가공 MDF 3,000 MPa(<a href="https://www.egger.com/get_download/7b06c0f0-f84e-4a6a-a32f-4485a141f980/Technical_datasheet_E1E05_TSCA_MB_CE_TD-614_English.pdf" target="_blank" rel="noopener">EGGER 9 mm 참고값</a>), 포아송비는 모두 0.30으로 단순화했습니다. 현장 자재의 시험값은 없습니다.</p>
-<p>미끄럼 허용 시 두 판이 떨어지지 않고 각자 휘는 조건으로 강성 E·t³/[12(1−ν²)]을 합산합니다. 완전 접착 시 두 판의 경계가 미끄러지지 않아 공통 중립축까지의 거리 d에 따른 E·t·d²/(1−ν²)를 각 층에 더합니다. 두 조건은 실제 성능의 보증 범위가 아닙니다.</p>
-<p>마감 무게는 위 모듈 무게에 이미 포함했습니다. 기존 돌출, 이음선, 홈가공, 부분 접착, 습도 변화와 장기 변형은 제외했습니다. 실제 취부한 9개와 선택안을 같은 조건에서 비교해 양생 후 들뜸과 단차, 가압 후 잔류 변형을 확인하세요.</p>
-</details></section>
+</section>
 <details><summary>계산 방법과 적용 범위</summary>
 <p><b>누르는 힘과 휨</b>　압력(Pa) × 면적(㎡) ÷ 9.80665 = 누르는 힘(kgf). 각 칸에는 중심 높이의 압력을 적용합니다. 한 칸은 폭 275 mm, 높이는 가로재 중심 간격에서 24 mm를 뺀 값입니다. 두께 4 mm 합판의 네 변이 단순지지된 것으로 보고 나비에 급수로 중앙 휨을 구했습니다. 탄성계수 5,000 MPa, 포아송비 0.30을 적용한 등방성 평판 근사입니다.</p>
 <p><b>아래로 전달되는 힘</b>　바닥 지지 조건에서 각 높이 위에 있는 부재의 질량(kg)을 합산해 표준중력 기준 하중(kgf)으로 표시합니다. 가로재는 중심 높이에 집중시켰습니다. 화살표의 굵기와 농도는 누적 자중을 나타냅니다.</p>
@@ -240,11 +232,10 @@ function addLoads(id,d){
 function pick(i){if(chosen===data[i])return;chosen=data[i];render()}
 function finishView(d){
  const e1=5000,e2=3000,t1=4,t2=9,a=e1*t1,b=e2*t2;
- const solo=e1*t1**3/12,slip=solo+e2*t2**3/12,bond=slip+a*b/(a+b)*((t1+t2)/2)**2;
- const ratios=[1,solo/slip,solo/bond];
+ const solo=e1*t1**3/12,bond=solo+e2*t2**3/12+a*b/(a+b)*((t1+t2)/2)**2;
+ const ratios=[1,solo/bond];
  const fmt=x=>x<.005?'0.01 mm 미만':x.toFixed(2)+' mm';
  $('fName').textContent=d.name;
- $('fCompare').innerHTML='완전 접착 시 최대 휨　기존 9개 <b>'+fmt(base.w*ratios[2])+'</b>'+(d===base?'':'　/　'+d.name+' <b>'+fmt(d.w*ratios[2])+'</b>　(차이 '+(Math.abs(d.w-base.w)*ratios[2]<.01?'0.01 mm 미만':fmt(Math.abs(d.w-base.w)*ratios[2]))+')');
  ratios.forEach((r,n)=>{
  $('fw'+n).textContent=fmt(d.w*r);
  const c=$('fp'+n).getContext('2d');c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,300,155);
