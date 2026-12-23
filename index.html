@@ -1,28 +1,29 @@
-<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>조립벽체 자중계산(가로 부재)</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>조립벽체 자중계산(가로 부재)</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:1550px;padding:16px;background:#f4f6f5;color:#172f33;font:15px/1.55 "Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #bbcaca;padding-bottom:14px;color:#036052;font-weight:bold}h1{letter-spacing:-1.5px;margin:22px 0 3px;font-size:clamp(25px,4vw,36px)}p{margin:6px 0 16px;color:#506469}small{font-size:13px;color:#526568}button,input{font:inherit;border:1px solid #cbd8d6;background:white;border-radius:7px;color:inherit;padding:7px 14px}button{cursor:pointer}button:hover{border-color:teal}button.on{background:#005e50;color:white}nav{justify-content:flex-start;gap:5px}section,article{background:white;border:1px solid #dbe4e2;border-radius:13px;padding:19px;margin-top:16px}main{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{min-width:0}canvas{width:100%;display:block}strong{font-size:20px}b{color:#005c52}.scale{background:linear-gradient(90deg,#203f98,#11a7df,#29c7a4,#ffdd4a,#fd8129,#ce2c34);height:9px;border-radius:4px;margin:6px 0}.legend{width:245px}aside{background:#e0efeb;padding:14px 18px;border-radius:9px;margin-top:14px}.tab{overflow:auto}table{width:100%;text-align:right;white-space:nowrap;border-collapse:collapse;font-size:14px}td,th{padding:10px 8px;border-bottom:1px solid #e5ebea}th{font-weight:500;color:#4a6266}tr.sel{background:#e6f4f0;font-weight:bold}input{width:116px}summary{cursor:pointer;font-weight:bold}details{margin:20px 0}footer{font-size:13px;color:#546467}a{color:#006352}@media(max-width:760px){body{padding:14px}main{display:block}article,section{padding:12px}nav button{padding:6px 11px}}@media print{body{padding:0}button,nav{display:none}section,article{break-inside:avoid}*{print-color-adjust:exact}}
-.pair{display:grid;grid-template-columns:49% 51%;align-items:center}.orbit{touch-action:none;cursor:grab;border-radius:10px;background:linear-gradient(#f5f8f8,#e5eeef);outline-offset:2px}.orbit:active{cursor:grabbing}.pair figure{margin:10px 0;text-align:center}.pair figcaption{font-size:13px;color:#476061;margin-top:6px}.plate{overflow:hidden}.plate canvas{width:147%;margin-left:-47%}.tools{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.tools button{font-size:13px}.tools small{margin-right:auto}
-h1{font-size:clamp(21px,2.2vw,31px);margin:12px 0 15px}article{padding:13px;margin-top:10px}.tools{margin-top:6px}.pair figure{margin:6px 0}.pair{grid-template-columns:50% 50%}.orbit{max-height:62vh;object-fit:contain}header{padding-bottom:8px}@media(max-width:760px){body{padding:10px}.orbit{max-height:none}} 
-body{max-width:1380px}h1{margin-top:2px}.orbit{max-height:46vh}#tabs{margin:14px 0}.panel{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;border-block:1px solid #d5e1dc;padding:10px 0}.panel label{font-weight:bold}.panel select{color:#005e50;background:white;border:1px solid #becfca;border-radius:6px;padding:7px;font:inherit}.panel .legend{margin-left:auto}.panel small{display:block}.mass{border-top:1px solid #dce6e3;margin-top:12px;padding-top:10px}.bar{display:grid;grid-template-columns:90px 1fr 80px;align-items:center;font-size:13px;margin:6px 0}.bar i{background:#eaf0ee;border-radius:4px}.bar em{display:block;background:#087a69;height:9px;border-radius:4px}.bar b{text-align:right}.note{color:#964119;font-weight:600}aside{margin-top:14px}aside p{margin:6px 0 0;color:#334843}details p{line-height:1.75}details{padding:0 3px}.plate figcaption{font-size:14px;color:#20536b}#all{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}#all button{padding:8px 2px;font-size:14px}#all small{display:block;color:inherit}#all .on{background:#005e50}#all .bad:not(.on){background:#fff4e9;color:#933b14}#all .on.bad{background:#9b441a}
-@media(max-width:960px){.panel .legend{margin-left:0}#all{grid-template-columns:repeat(4,1fr)}.row{gap:6px}strong{font-size:17px}.row span{font-size:14px}}@media(max-width:480px){.panel .legend{width:100%}#tabs button{font-size:14px}.mass .row{font-size:14px}#all button{font-size:12px}.bar{grid-template-columns:84px 1fr 76px}}
-article{container-type:inline-size}.pair{grid-template-columns:61% 39%}.pair .wallWrap{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center}.wallWrap figcaption{grid-column:1/-1}.gravity{height:100%;position:relative;background:linear-gradient(#f2faf9,#d6ece8);border-radius:9px 0 0 9px;font-size:12px;line-height:1.25;color:#32625f}.gravity>strong{font-size:12px;position:absolute;top:3%;left:0;right:0}.gravity .level{display:flex;align-items:center;justify-content:space-between;position:absolute;left:4px;right:3px;transform:translateY(-50%);text-align:right}.level b{display:block;font-size:12px;white-space:nowrap}.level svg{width:23px;height:29px;flex-shrink:0}.gravity .level:last-child b{color:#073f3b}.pair .orbit{border-radius:0 9px 9px 0}.mass small{display:block;margin-top:4px}
-@container(max-width:500px){.pair{grid-template-columns:63% 37%}.pair .wallWrap{grid-template-columns:76px minmax(0,1fr)}.gravity .level{left:2px;right:2px}.level svg{width:18px;height:23px}.level b,.gravity,.gravity>strong{font-size:11px}.plate figcaption{font-size:12px}}
-@container(max-width:360px){.pair{grid-template-columns:1fr}.pair .plate{max-width:220px;margin:0 auto}.pair .orbit{max-height:320px}}
-nav button{font-size:14px;padding:7px 10px}#tabs button:nth-last-child(-n+2){color:#923c19;background:#fff4eb}#tabs button.on:nth-last-child(-n+2){background:#923c19;color:white}.split{margin:0 0 10px;background:#eef6f4;padding:8px 10px;border-radius:7px}.split span:last-child b{color:#974418}.colorBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 14px;background:white;border:1px solid #dae5e2;border-radius:12px;margin:10px 0}.colorBar .legend{width:min(100%,365px)}.colorBar .scale{height:12px}.colorBar #ticks{gap:1px}.colorBar small{font-size:12px}#colorHelp{display:block;margin-top:6px}.split .moreBend{font-weight:bold;color:#953519;display:block;width:100%;font-size:14px}.split{gap:5px 10px}.split span:nth-child(2) b{color:#a43819}</style>
+*{box-sizing:border-box}body{font:15px/1.6 "Malgun Gothic",sans-serif;color:#1d3032;max-width:1110px;margin:auto;padding:24px;font-variant-numeric:tabular-nums;word-break:keep-all}h1{font-size:23px;margin:0 0 16px}h2{font-size:18px;margin:0}button,select{font:inherit;color:inherit;background:white;cursor:pointer;border:1px solid #ced8d7;border-radius:5px;padding:5px 10px}button:hover{background:#e6f4f0}main{display:grid;grid-template-columns:40% 1fr;gap:26px}section{min-width:0}article{background:#f4f7f6;padding:15px;border-radius:8px}.row,.tools,.panel{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.tools{justify-content:center;font-size:13px}.orbit{display:block;width:78%;height:auto;max-height:470px;object-fit:contain;touch-action:none;cursor:grab;margin-left:auto}.scene{position:relative}.gravity{position:absolute;inset:3% auto 5% 0;font-size:12px;width:25%}.level{position:absolute;display:flex;align-items:center;transform:translateY(-50%);white-space:nowrap}.level svg{width:22px}.level b{display:block}.scale{height:8px;border-radius:5px;margin:6px 0 0}.legend{margin:12px 4px 0;font-size:13px;color:#395257}.line{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr 1fr;align-items:center;text-align:right;width:100%;padding:11px 8px;border:0;border-radius:0;border-bottom:1px solid #dee6e4}.line span:first-child{text-align:left}.head{font-size:13px;color:#526564;border-top:2px solid #254d48;margin-top:14px}.line[aria-pressed=true]{background:#ddf2eb;color:#00584b;font-weight:bold;box-shadow:inset 3px 0 #006455}.line em{font-style:normal;color:#9c431e;font-size:12px}p{margin:10px 0}small,details{font-size:13px;color:#526564}details{margin-top:16px;border-top:1px solid #cad5d3;padding:12px 0}summary{cursor:pointer;font-weight:bold}.panel{justify-content:flex-start;gap:16px;margin-top:12px}#result{color:#006352;font-size:17px;font-weight:bold;margin-top:14px}#summary{color:#00594c;font-weight:bold}.note{border-left:3px solid #a75b36;padding-left:11px;margin-top:15px}
+@media(max-width:820px){body{padding:12px;font-size:14px}main{grid-template-columns:1fr;gap:16px}.orbit{max-height:320px}.line{padding:9px 3px;font-size:13px}.head,.line em{font-size:11px}h1{font-size:19px}.tools button{padding:4px 7px}article{padding:10px}.scene{max-width:400px;margin:auto}}
+</style>
 <h1>조립벽체 자중계산(가로 부재)</h1>
-<nav id="tabs"></nav>
-<div class="panel"><label>상단 전면 압력　<select id="q" onchange="pressure=+this.value;setWidth(width)"><option value="50">50 Pa</option><option value="100" selected>100 Pa</option><option value="150">150 Pa</option></select></label><label>압력 분포　<select id="grad" onchange="gradient=+this.value;setWidth(width)"><option value="0.1" selected>하단 +10% (가정)</option><option value="0">상하 균일</option></select></label><div id="total"></div></div><div class="colorBar"><div><small id="colorHelp"></small></div><div class="legend"><small id="colorTitle"></small><div class="scale"></div><div class="row" id="ticks"></div></div></div>
-<div class="tools"><small>↓ 아래로 갈수록 위쪽 부재의 무게가 더해집니다. 벽체를 드래그해 회전할 수 있습니다.</small><button onclick="view(-19,29)">기본 시점</button><button onclick="view(0,0)">정면</button><button onclick="view(-18,75)">위에서 보기</button><button id="flat" onclick="flatMode=!flatMode;redraw()">전개도</button></div><main><article id="ref"></article><article id="alt"></article></main>
-
-<aside aria-live="polite" id="verdict"></aside>
-<div id="all" aria-label="수량별 최대 휨과 현장 작업 가능 여부"></div>
-<small>현장 작업 기준은 5개 이상입니다. 작업 가능 여부와 구조 안전성 검토는 별개입니다. 보라색 점선은 높이 1,200 mm의 합판 이음선입니다. 색상은 선택한 휨 지표의 크기를 나타내며 파손 여부를 뜻하지 않습니다.</small>
-<details open><summary>계산 방법과 적용 범위</summary>
-<p><b>누르는 힘과 휨</b>　압력(Pa) × 면적(㎡) ÷ 9.80665 = 누르는 힘(kgf). 하단 +10%는 전면 압력이 위에서 아래로 선형 증가한다고 설정한 비교 조건입니다. 자중이나 실측에서 얻은 증가율이 아닙니다. 각 칸에는 중심 높이의 압력을 적용합니다. 상·하부 휨은 칸 중심이 1,200 mm보다 높거나 낮은 구간별 최댓값이며, 정중앙 칸은 전체 최대 휨에만 포함합니다. 한 칸은 폭 275 mm, 높이는 가로재 중심 간격에서 24 mm를 뺀 값입니다. 두께 4 mm 합판의 네 변이 단순지지된 것으로 보고 나비에 급수로 중앙 휨을 구했습니다. 탄성계수 5,000 MPa, 포아송비 0.30을 적용한 등방성 평판 근사입니다.</p>
-<p><b>모듈 무게</b>　골조와 판재의 부피에 밀도 600 kg/㎥를 곱한 추정 질량입니다. A형 1개에 세로재 5개와 연결재 1개(24 × 70 × 2,400 mm), 가로재 1개당 순면적 0.07722 ㎡와 두께 24 mm를 적용하고 세로재 맞홈 5곳씩을 뺐습니다. 판재는 전개폭 1,220 mm, 하지 4T × 높이 2,400 mm, 마감 9T × 높이 2,330 mm입니다. 철물·접착제·걸레받이 마감은 제외했습니다.</p>
+<main><article>
+<div class="row"><h2 id="name"></h2><span id="summary" aria-live="polite"></span></div>
+<div class="scene"><div id="loads"></div><canvas class="orbit" id="wallA" width="560" height="800" tabindex="0" aria-label="벽체 회전 · 드래그 또는 방향키"></canvas><small id="capA" hidden></small></div>
+<div class="tools"><button onclick="view(-19,29)">기본 시점</button><button onclick="view(0,0)">정면</button><button onclick="view(-18,75)">위에서 보기</button><button id="flat" onclick="flatMode=!flatMode;redraw()">전개도</button></div>
+<div class="legend">하단 압력 증가에 따른 추가 휨 (mm)<div class="scale"></div><div class="row"><span>0</span><span>0.010</span><span>0.020</span><span>0.030</span></div>흰 점은 전체 휨이 가장 큰 위치입니다.</div></article>
+<section><h2>가로재 수량별 비교</h2><small id="total"></small>
+<div class="line head"><span>배치 선택</span><span>최대 간격<br>mm</span><span>무게<br>kg</span><span>최대 휨<br>mm</span><span>9개 대비<br>mm</span></div><div id="all"></div>
+<div id="result"></div><small id="info"></small>
+<p><b>8개가 9개보다 덜 휘는 이유</b><br>9개는 걸레받이 보강용으로 아래 두 줄을 50 mm 간격으로 붙였습니다. 8개를 고르게 놓으면 가장 넓은 간격이 396 mm에서 339.4 mm로 줄어듭니다. 같은 높이에서 누르는 압력은 같습니다.</p>
+<p class="note"><b>현장 작업 기준은 최소 5개입니다.</b><br>3·4개는 이 기준으로 제외했습니다. 마감재 허용 휨이 정해지지 않아 1 mm 미만이어도 적합 여부는 판단할 수 없습니다.</p>
+<small>최대 휨은 합판이 면에 수직으로 밀린 거리입니다. 기본 압력에서 3개는 칸 중앙이 최대 0.270 mm 휩니다. 습기로 늘어난 길이와 이음부 단차는 별도 측정이 필요합니다.</small></section></main>
+<details><summary>하중 설정 및 계산 근거</summary><div class="panel"><label>상단 전면 압력　<select id="q" onchange="pressure=+this.value;setWidth(width)"><option value="50">50 Pa</option><option value="100" selected>100 Pa</option><option value="150">150 Pa</option></select></label><label>압력 분포　<select id="grad" onchange="gradient=+this.value;setWidth(width)"><option value="0.1" selected>하단 +10% (가정)</option><option value="0">상하 균일</option></select></label></div>
+<p>보라색 점선은 높이 1,200 mm의 이음선입니다. 표는 전체 휨을, 색은 상단 압력을 균일하게 적용했을 때보다 더 휘는 양을 표시합니다. 균일 압력에서는 추가 휨이 0입니다. 차이는 반올림 전에 계산했습니다.</p>
+<p><b>누르는 힘과 휨</b>　압력(Pa) × 면적(㎡) ÷ 9.80665 = 누르는 힘(kgf). 하단 +10%는 전면 압력이 위에서 아래로 선형 증가한다고 설정한 비교 조건입니다. 자중이나 실측에서 얻은 증가율이 아닙니다. 각 칸에는 중심 높이의 압력을 적용합니다.  한 칸은 폭 275 mm, 높이는 가로재 중심 간격에서 24 mm를 뺀 값입니다. 두께 4 mm 합판의 네 변이 단순지지된 것으로 보고 나비에 급수로 중앙 휨을 구했습니다. 탄성계수 5,000 MPa, 포아송비 0.30을 적용한 등방성 평판 근사입니다.</p>
+<p><b>모듈 무게</b>　골조와 판재의 부피에 밀도 600 kg/㎥를 곱한 추정 질량입니다. A형 1개에 세로재 5개와 연결재 1개(24 × 70 × 2,400 mm), 가로재 1개당 면적 0.07722 ㎡와 두께 24 mm를 적용하고 세로재 맞홈 5곳씩을 뺐습니다. 판재는 전개폭 1,220 mm, 하지 4T × 높이 2,400 mm, 마감 9T × 높이 2,330 mm입니다. 철물·접착제·걸레받이 마감은 제외했습니다.</p>
 <p><b>아래로 전달되는 힘</b>　바닥 지지 조건에서 각 높이 위에 있는 부재의 질량(kg)을 합산해 표준중력 기준 하중(kgf)으로 표시합니다. 가로재는 중심 높이에 집중시켰습니다. 화살표의 굵기와 농도는 누적 자중을 나타냅니다. 이 힘은 전면 압력과 방향이 달라 합판 휨에 더하지 않았습니다.</p>
 </details>
+
 <script>
+
 const $=s=>document.getElementById(s),ns=[
 ['기존 9개',[0,50,340,630,910,1306,1666,2026,2376]],
 ['균등 8개',Array.from({length:8},(_,i)=>2376*i/7)],
@@ -37,18 +38,6 @@ const ramp=['#22245e','#2542af','#1475db','#00b3ef','#00d8d1','#30c676','#9bdb3c
 
 function extra(v,q){return v*Math.max(0,1-pressure/q)}
 function paintValue(v,q){return extra(v,q)}
-function colors(){
- let active=gradient>0;
- let max=Math.max(...[base,chosen].flatMap(d=>d.cells.map(c=>paintValue(c.w,c.q))));
- scaleMax=active?Math.ceil(max*2000)/2000:1;
-
-
- $('colorHelp').textContent=active?'색상은 균일 압력 대비 추가 휨, 수치는 전체 휨입니다.':'상하 균일 압력에서는 추가 휨이 0 mm입니다.';
- $('colorTitle').textContent=active?'추가 휨 (mm) · 두 모델 공통 자동 눈금':'추가 휨 0 mm · 두 모델 동일';
- document.querySelector('.scale').style.background=!active?ramp[0]:'linear-gradient(90deg,'+ramp.join(',')+')';
- $('ticks').innerHTML=!active?'':Array.from({length:6},(_,i)=>'<small>'+(i?(scaleMax*i/5).toFixed(active?4:2):'0')+'</small>').join('');
- cache.clear()
-}
 let gradient=.1,pressure=100,scaleMax=.25;let width=1220,dx=299,clearX=275;function workLabel(n){return n>=5?"작업 가능":"작업 불가"}
 function cell(pitch,mid){
 let q=pressure*(1+gradient*(1-mid/2400)),b=pitch-24,D=5000*64/10.92,F=Array.from({length:41},()=>new Float64Array(41));
@@ -58,7 +47,7 @@ for(let x=0;x<=40;x++){let v=a*Math.sin(i*pi*x/40);for(let y=0;y<=40;y++)F[x][y]
 return {pitch,b,F,w:F[20][20],q,mid}}
 function model([name,z]){
  let n=z.length,cells=z.slice(1).map((h,i)=>cell(h-z[i],12+(h+z[i])/2)),peak=cells.reduce((a,b)=>a.w>=b.w-1e-10?a:b);
- return {...peak,name:name+" ("+workLabel(n)+")",z,n,cells,pitch:Math.max(...cells.map(c=>c.pitch)),top:Math.max(...cells.filter(c=>c.mid>1200.01).map(c=>c.w)),bottom:Math.max(...cells.filter(c=>c.mid<1199.99).map(c=>c.w))}
+ return {...peak,name,z,n,cells,pitch:Math.max(...cells.map(c=>c.pitch)),top:Math.max(...cells.filter(c=>c.mid>1200.01).map(c=>c.w)),bottom:Math.max(...cells.filter(c=>c.mid<1199.99).map(c=>c.w))}
 }
 let data=[],base,chosen,cache=new Map();
 function tile(part){
@@ -68,7 +57,7 @@ let ctx=el.getContext('2d'),field=part.F;
 for(let i=0;i<=40;i++)for(let j=0;j<=40;j++){ctx.fillStyle=color(paintValue(field[i][j],part.q));ctx.fillRect(i,j,1,1)}
 cache.set(key,el);return el}
 function setWidth(v){
-scaleMax=pressure<=100?.30:.45;let idx=chosen?data.indexOf(chosen):2;width=v;dx=(width-24)/4;clearX=dx-24;
+scaleMax=.030;cache.clear();let idx=chosen?data.indexOf(chosen):4;width=v;dx=(width-24)/4;clearX=dx-24;
 data=ns.map(model);base=data[0];chosen=data[idx];
 render()
 }
@@ -124,24 +113,7 @@ function prepareWall(id,d,regions){
  wall.onlostpointercapture=wall.onpointerup=wall.onpointercancel=()=>drag=null;
  wall.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();view(yaw+(e.key==='ArrowRight'?5:e.key==='ArrowLeft'?-5:0),tilt+(e.key==='ArrowUp'?5:e.key==='ArrowDown'?-5:0))}}
 }
-function draw(id,d){
-let {n,pitch,b,F,w}=d;
-$(id).innerHTML='<div class="row"><strong>'+d.name+'</strong><b>최대 휨 '+w.toFixed(3)+' mm</b></div><div class="pair"><figure class="wallWrap">'+gravity(d)+'<canvas class="orbit" id="wall'+id+'" width="560" height="800" tabindex="0" aria-label="A형 벽체 · 방향키로 회전"></canvas><figcaption id="cap'+id+'" hidden></figcaption></figure><figure class="plate"><canvas width="1000" height="556"  role="img" aria-label="'+n+'개 배치와 변위 분포"></canvas><figcaption>최대 휨 구간 · 확대</figcaption></figure></div><div class="row"><span>가로재 최대 간격 <b>'+Number(pitch.toFixed(1))+' mm</b></span><span>최대 빈 높이 <b>'+Number(b.toFixed(1))+' mm</b></span></div>';
-let c=$(id).querySelector('.plate canvas').getContext('2d');c.scale(2,2);c.textAlign='center';c.font='14px sans-serif';c.fillStyle='#49616a';c.fillText('H 2,400',61,26);
-let gap=d.z.slice(1).map((h,i)=>h-d.z[i]),y=42+(2376-d.z[gap.indexOf(pitch)+1])*.09;
-let regions=[d.mid];
-prepareWall(id,d,regions);addLoads(id,d);
-c.clearRect(0,0,500,278);let p=(i,j)=>[330+(j/40-.5)*b*Math.min(.4,208/b)+(i/40-.5)*clearX*.30,131-(i/40-.5)*clearX*.40+(j/40-.5)*b*Math.min(.08,42/b)+F[i][j]*78];
-for(let i=39;i>=0;i--)for(let j=0;j<40;j++){
-c.beginPath();c.moveTo(...p(i,j));c.lineTo(...p(i+1,j));c.lineTo(...p(i+1,j+1));c.lineTo(...p(i,j+1));c.closePath();c.fillStyle=c.strokeStyle=color(paintValue((F[i][j]+F[i+1][j+1])/2,d.q));c.lineWidth=.85;c.fill();c.stroke()}
-c.strokeStyle='#102b4966';c.lineWidth=.7;for(let i=0;i<=40;i+=5)for(let flip of [0,1]){c.beginPath();for(let j=0;j<=40;j++)c.lineTo(...(flip?p(j,i):p(i,j)));c.stroke()}
-arrowField(c,p,d.q);c.beginPath();c.arc(...p(20,20),4,0,pi*2);c.fillStyle='white';c.fill();c.strokeStyle='#172f33';c.stroke();c.fillStyle='#35505a';c.font='bold 15px sans-serif';c.fillText('한 칸  ·  폭 '+clearX+' × 높이 '+Number(b.toFixed(1))+' mm',330,250)}
 
-function arrowField(c,p,q){
- for(let i of [10,30])for(let j of [9,20,31]){
- let [x,y]=p(i,j);c.beginPath();c.moveTo(x,y-14-q*.22);c.lineTo(x,y-5);c.moveTo(x-4,y-11);c.lineTo(x,y-5);c.lineTo(x+4,y-11);
- c.lineWidth=4;c.strokeStyle='#ffffffe0';c.stroke();c.lineWidth=2.1;c.strokeStyle='#12354d';c.stroke()}
-}
 function kg(d,h=0){
  let z=d.z.filter(x=>x+12>=h).length;
  return .0000006*((6*24*70+1220*4)*(2400-h)+1220*9*Math.max(0,2390-Math.max(60,h))+z*24*(77218.473-5*24*35))
@@ -152,21 +124,21 @@ function gravity(d){
  return '<div class="level" style="top:'+y+'%"><svg viewBox="0 0 26 36" aria-hidden="true"><path fill="#006255" opacity="'+(.38+.62*r)+'" d="M'+(13-w/2)+' 1h'+w+'V21H'+(17+w/2)+'L13 35L'+(9-w/2)+' 21H'+(13-w/2)+'Z"/></svg><span>'+['상부','중앙','하부','바닥'][i]+'<b>'+force.toFixed(1)+' kgf</b></span></div>'
  }).join('')+'</div>'
 }
-function addLoads(id,d){
- let div=document.createElement('div');div.className='mass';
- div.innerHTML='<div class="row split"><span>상부 최대 휨 <b>'+d.top.toFixed(3)+' mm</b></span><span>하부 최대 휨 <b>'+d.bottom.toFixed(3)+' mm</b></span><span class="moreBend">'+(Math.abs(d.bottom-d.top)<.00005?'상·하부 최대 휨 동일':(d.bottom>d.top?'하부가 ':'상부가 ')+Math.abs(d.bottom-d.top).toFixed(4)+' mm 더 휨')+'</span></div><div class="row"><strong>모듈 무게 약 '+kg(d).toFixed(1)+' kg</strong><b>바닥 지지 하중 '+kg(d).toFixed(1)+' kgf</b></div><small>상부 1.8 m · 중앙 1.2 m · 하부 0.6 m · 바닥 0 m</small>';
- $(id).appendChild(div);
- $(id).querySelector('.plate figcaption').textContent='최대 휨 구간 · 한 칸 '+(d.q*clearX*d.b/1e6/9.80665).toFixed(2)+' kgf'
-}
+
 function pick(i){chosen=data[i];render()}
 function render(){
- $('tabs').innerHTML=data.map((d,i)=>'<button aria-pressed="'+(d===chosen)+'" class="'+(d===chosen?'on':'')+'" onclick="pick('+i+')">'+(i?d.name:d.name+' · 걸레받이 보강')+'</button>').join('');
- $('total').innerHTML='<b>전체 누르는 힘 약 '+(pressure*(1+gradient/2)*1.22*2.4/9.80665).toFixed(1)+' kgf</b><small>상단 '+pressure+' Pa → 하단 '+Math.round(pressure*(1+gradient))+' Pa · 자중과 별도</small><small>1 kgf는 1 kg 물체의 무게에 해당합니다.</small>';
- colors();draw('ref',base);
- draw('alt',chosen);
- let d=chosen,delta=kg(base)-kg(d),mid=d.z.some(x=>Math.abs(x+12-1200)<.01);
- $('verdict').innerHTML='<strong class="'+(d.n<5?'note':'')+'">'+d.name.split(' (')[0]+' · '+workLabel(d.n)+'</strong><p>9개 대비 '+(delta?delta.toFixed(1)+' kg 감소':'무게 동일')+'　·　최대 휨 '+(d.w>base.w?'+':'')+(d.w-base.w).toFixed(3)+' mm</p><p>'+ (d.n===5?'가로재 중심 간격 594 mm로 4칸을 균등하게 나누면 세 번째 가로재 중심이 높이 1,200 mm의 합판 이음선과 일치합니다.':mid?'중앙 이음선과 가로재 중심이 일치합니다.':'두 장 시공 시 중앙 이음선에 별도 받침 또는 배치 조정이 필요합니다.')+'</p>';
- $('all').innerHTML=data.map((v,i)=>'<button onclick="pick('+i+')" class="'+(v===d?'on ':'')+(v.n<5?'bad':'')+'">'+v.n+'개<small>'+v.w.toFixed(3)+' mm</small><small>'+workLabel(v.n)+'</small></button>').join('')
+let d=chosen;
+$('name').textContent=d.name;
+$('summary').textContent='최대 휨 '+d.w.toFixed(3)+' mm';
+$('loads').innerHTML=gravity(d);
+document.querySelector('.scale').style.background='linear-gradient(to right,'+ramp.join(',')+')';
+prepareWall('A',d,[d.mid]);
+$('total').textContent='전면 압력 상단 '+pressure+' → 하단 '+Math.round(pressure*(1+gradient))+' Pa   ·   총 '+(pressure*(1+gradient/2)*1.22*2.4/9.80665).toFixed(1)+' kgf';
+$('all').innerHTML=data.map((v,i)=>{
+let diff=v.w-base.w;
+return '<button class="line" onclick="pick('+i+')" aria-pressed="'+(v===d)+'"><span>'+v.name+(v.n<5?' <em>불가</em>':'')+'</span><span>'+v.pitch.toFixed(1)+'</span><span>'+kg(v).toFixed(1)+'</span><span>'+v.w.toFixed(3)+'</span><span>'+(i?(diff>=.0005?'+':'')+(Math.abs(diff)<.0005?0:diff).toFixed(3):'기준')+'</span></button>'}).join('');
+$('result').textContent=d.name+' · '+(d.n>=5?'작업 가능':'작업 불가')+' (현장 기준)';
+$('info').textContent='최대 빈 높이 '+(d.pitch-24).toFixed(1)+' mm  ·  중앙 이음선과 가로재 중심 '+(d.z.some(h=>Math.abs(h+12-1200)<.01)?'일치':'불일치');
 }
 setWidth(1220)
 </script></html>
