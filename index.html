@@ -8,10 +8,10 @@ body{max-width:1380px}h1{margin-top:2px}.orbit{max-height:46vh}#tabs{margin:14px
 article{container-type:inline-size}.pair{grid-template-columns:61% 39%}.pair .wallWrap{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center}.wallWrap figcaption{grid-column:1/-1}.gravity{height:100%;position:relative;background:linear-gradient(#f2faf9,#d6ece8);border-radius:9px 0 0 9px;font-size:12px;line-height:1.25;color:#32625f}.gravity>strong{font-size:12px;position:absolute;top:3%;left:0;right:0}.gravity .level{display:flex;align-items:center;justify-content:space-between;position:absolute;left:4px;right:3px;transform:translateY(-50%);text-align:right}.level b{display:block;font-size:12px;white-space:nowrap}.level svg{width:23px;height:29px;flex-shrink:0}.gravity .level:last-child b{color:#073f3b}.pair .orbit{border-radius:0 9px 9px 0}.mass small{display:block;margin-top:4px}
 @container(max-width:500px){.pair{grid-template-columns:63% 37%}.pair .wallWrap{grid-template-columns:76px minmax(0,1fr)}.gravity .level{left:2px;right:2px}.level svg{width:18px;height:23px}.level b,.gravity,.gravity>strong{font-size:11px}.plate figcaption{font-size:12px}}
 @container(max-width:360px){.pair{grid-template-columns:1fr}.pair .plate{max-width:220px;margin:0 auto}.pair .orbit{max-height:320px}}
-nav button{font-size:14px;padding:7px 10px}#tabs button:nth-last-child(-n+2){color:#923c19;background:#fff4eb}#tabs button.on:nth-last-child(-n+2){background:#923c19;color:white}.split{margin:0 0 10px;background:#eef6f4;padding:8px 10px;border-radius:7px}.split span:last-child b{color:#974418}.colorBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 14px;background:white;border:1px solid #dae5e2;border-radius:12px;margin:10px 0}.colorBar button{font-size:14px}.colorBar .legend{width:min(100%,365px)}.colorBar .scale{height:12px}.colorBar #ticks{gap:1px}.colorBar small{font-size:12px}.colorBar button:disabled{opacity:.45;cursor:default}#colorHelp{display:block;margin-top:6px}.split .moreBend{font-weight:bold;color:#953519;display:block;width:100%;font-size:14px}.split{gap:5px 10px}.split span:nth-child(2) b{color:#a43819}</style>
+nav button{font-size:14px;padding:7px 10px}#tabs button:nth-last-child(-n+2){color:#923c19;background:#fff4eb}#tabs button.on:nth-last-child(-n+2){background:#923c19;color:white}.split{margin:0 0 10px;background:#eef6f4;padding:8px 10px;border-radius:7px}.split span:last-child b{color:#974418}.colorBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 14px;background:white;border:1px solid #dae5e2;border-radius:12px;margin:10px 0}.colorBar .legend{width:min(100%,365px)}.colorBar .scale{height:12px}.colorBar #ticks{gap:1px}.colorBar small{font-size:12px}#colorHelp{display:block;margin-top:6px}.split .moreBend{font-weight:bold;color:#953519;display:block;width:100%;font-size:14px}.split{gap:5px 10px}.split span:nth-child(2) b{color:#a43819}</style>
 <h1>조립벽체 자중계산(가로 부재)</h1>
 <nav id="tabs"></nav>
-<div class="panel"><label>상단 전면 압력　<select id="q" onchange="pressure=+this.value;setWidth(width)"><option value="50">50 Pa</option><option value="100" selected>100 Pa</option><option value="150">150 Pa</option></select></label><label>압력 분포　<select id="grad" onchange="gradient=+this.value;setWidth(width)"><option value="0.1" selected>하단 +10% (가정)</option><option value="0">상하 균일</option></select></label><div id="total"></div></div><div class="colorBar"><div><button id="extraView" onclick="colorMode(true)">추가 휨 강조</button> <button id="fullView" onclick="colorMode(false)">전체 휨</button><small id="colorHelp"></small></div><div class="legend"><small id="colorTitle"></small><div class="scale"></div><div class="row" id="ticks"></div></div></div>
+<div class="panel"><label>상단 전면 압력　<select id="q" onchange="pressure=+this.value;setWidth(width)"><option value="50">50 Pa</option><option value="100" selected>100 Pa</option><option value="150">150 Pa</option></select></label><label>압력 분포　<select id="grad" onchange="gradient=+this.value;setWidth(width)"><option value="0.1" selected>하단 +10% (가정)</option><option value="0">상하 균일</option></select></label><div id="total"></div></div><div class="colorBar"><div><small id="colorHelp"></small></div><div class="legend"><small id="colorTitle"></small><div class="scale"></div><div class="row" id="ticks"></div></div></div>
 <div class="tools"><small>↓ 아래로 갈수록 위쪽 부재의 무게가 더해집니다. 벽체를 드래그해 회전할 수 있습니다.</small><button onclick="view(-19,29)">기본 시점</button><button onclick="view(0,0)">정면</button><button onclick="view(-18,75)">위에서 보기</button><button id="flat" onclick="flatMode=!flatMode;redraw()">전개도</button></div><main><article id="ref"></article><article id="alt"></article></main>
 
 <aside aria-live="polite" id="verdict"></aside>
@@ -32,21 +32,21 @@ const $=s=>document.getElementById(s),ns=[
 ['균등 4개',[0,792,1584,2376]],
 ['균등 3개',[0,1188,2376]]
 ],pi=Math.PI;
-let emphasize=true;
+
 const ramp=['#22245e','#2542af','#1475db','#00b3ef','#00d8d1','#30c676','#9bdb3c','#ffea40','#ffad19','#ff6318','#ec222d','#a00046'];
-function colorMode(mode){emphasize=mode;render()}
+
 function extra(v,q){return v*Math.max(0,1-pressure/q)}
-function paintValue(v,q){return emphasize&&gradient?extra(v,q):v}
+function paintValue(v,q){return extra(v,q)}
 function colors(){
- let active=emphasize&&gradient>0;
+ let active=gradient>0;
  let max=Math.max(...[base,chosen].flatMap(d=>d.cells.map(c=>paintValue(c.w,c.q))));
- scaleMax=active?Math.ceil(max*2000)/2000:pressure<=100?.30:.45;
- $('extraView').disabled=!gradient;
- for(let [id,on] of [['extraView',active],['fullView',!active]]){$(id).className=on?'on':'';$(id).setAttribute('aria-pressed',String(on))}
- $('colorHelp').textContent=active?'상하 균일 압력보다 더 휘는 부분을 강조합니다. 수치는 전체 휨입니다.':gradient?'같은 색은 같은 휨을 뜻합니다.':'상하 균일 압력에서는 추가 휨이 0이므로 전체 휨을 표시합니다.';
- $('colorTitle').textContent=active?'추가 휨 (mm) · 두 모델 공통 자동 눈금':'전체 휨 (mm) · 두 모델 공통 눈금';
- document.querySelector('.scale').style.background='linear-gradient(90deg,'+ramp.join(',')+')';
- $('ticks').innerHTML=Array.from({length:6},(_,i)=>'<small>'+(i?(scaleMax*i/5).toFixed(active?4:2):'0')+'</small>').join('');
+ scaleMax=active?Math.ceil(max*2000)/2000:1;
+
+
+ $('colorHelp').textContent=active?'색상은 균일 압력 대비 추가 휨, 수치는 전체 휨입니다.':'상하 균일 압력에서는 추가 휨이 0 mm입니다.';
+ $('colorTitle').textContent=active?'추가 휨 (mm) · 두 모델 공통 자동 눈금':'추가 휨 0 mm · 두 모델 동일';
+ document.querySelector('.scale').style.background=!active?ramp[0]:'linear-gradient(90deg,'+ramp.join(',')+')';
+ $('ticks').innerHTML=!active?'':Array.from({length:6},(_,i)=>'<small>'+(i?(scaleMax*i/5).toFixed(active?4:2):'0')+'</small>').join('');
  cache.clear()
 }
 let gradient=.1,pressure=100,scaleMax=.25;let width=1220,dx=299,clearX=275;function workLabel(n){return n>=5?"작업 가능":"작업 불가"}
