@@ -16,7 +16,7 @@ article{container-type:inline-size}.pair{grid-template-columns:61% 39%}.pair .wa
 
 <aside aria-live="polite" id="verdict"></aside>
 <div id="all" aria-label="수량별 최대 휨과 기존 최대 간격 대비 결과"></div>
-<small>비교 조건은 최대 중심 간격 396 mm 이하입니다. 보라색 점선은 높이 1,200 mm의 합판 이음선입니다. 색상은 휨의 크기를 나타내며 파손 여부를 뜻하지 않습니다.</small>
+<small>‘제작 불가’는 이번 프로젝트에서 제외한 배치입니다. 비교 조건은 최대 중심 간격 396 mm 이하입니다. 보라색 점선은 높이 1,200 mm의 합판 이음선입니다. 색상은 휨의 크기를 나타내며 파손 여부를 뜻하지 않습니다.</small>
 <details open><summary>계산 방법과 적용 범위</summary>
 <p><b>누르는 힘과 휨</b>　압력(Pa) × 면적(㎡) ÷ 9.80665 = 누르는 힘(kgf). 화살표는 판을 수직으로 누르는 균일한 압력입니다. 한 칸은 폭 275 mm, 높이는 가로재 중심 간격에서 24 mm를 뺀 값입니다. 두께 4 mm 합판의 네 변이 단순지지된 것으로 보고 나비에 급수로 중앙 휨을 구했습니다. 탄성계수 5,000 MPa, 포아송비 0.30을 적용한 등방성 평판 근사입니다.</p>
 <p><b>모듈 무게</b>　골조와 판재의 부피에 밀도 600 kg/㎥를 곱한 추정 질량입니다. A형 1개에 세로재 5개와 연결재 1개(24 × 70 × 2,400 mm), 가로재 1개당 순면적 0.07722 ㎡와 두께 24 mm를 적용하고 세로재 맞홈 5곳씩을 뺐습니다. 판재는 전개폭 1,220 mm, 하지 4T × 높이 2,400 mm, 마감 9T × 높이 2,330 mm입니다. 철물·접착제·걸레받이 마감은 제외했습니다.</p>
@@ -29,8 +29,8 @@ const $=s=>document.getElementById(s),ns=[
 ['균등 7개',[0,396,792,1188,1584,1980,2376]],
 ['균등 6개',[0,475.2,950.4,1425.6,1900.8,2376]],
 ['균등 5개',[0,594,1188,1782,2376]],
-['균등 4개',[0,792,1584,2376]],
-['균등 3개',[0,1188,2376]]
+['균등 4개 (제작 불가)',[0,792,1584,2376]],
+['균등 3개 (제작 불가)',[0,1188,2376]]
 ],pi=Math.PI;
 let pressure=100,scaleMax=.25;let width=1220,dx=299,clearX=275;function model([name,z]){let n=z.length;
 let pitch=Math.max(...z.slice(1).map((h,i)=>h-z[i])),b=pitch-24,D=5000*64/10.92,F=Array.from({length:41},()=>new Float64Array(41));
@@ -144,7 +144,7 @@ function render(){
  draw('alt',chosen);
  let d=chosen,ex=d.pitch>396.001,delta=kg(base)-kg(d),mid=d.z.some(x=>Math.abs(x+12-1200)<.01);
  $('verdict').innerHTML='<strong class="'+(ex?'note':'')+'">'+d.name+' · '+(ex?'기존 최대 간격 유지 불가':'기존 최대 간격 이내')+'</strong><p>9개 대비 '+(delta?delta.toFixed(1)+' kg 감소':'무게 동일')+'　·　최대 휨 '+(d.w>base.w?'+':'')+(d.w-base.w).toFixed(3)+' mm</p><p>'+(ex?'최대 간격이 기존보다 '+(d.pitch-396).toFixed(1)+' mm 넓습니다. ':'')+(mid?'중앙 이음선과 가로재 중심이 일치합니다.':'두 장 시공 시 중앙 이음선에 별도 받침 또는 배치 조정이 필요합니다.')+'</p><p><b>두 조건을 함께 만족하는 최소 수량은 균등 7개입니다.</b> 기존보다 2개 줄면서 최대 간격은 396 mm로 같습니다.</p>';
- $('all').innerHTML=data.map((v,i)=>'<button onclick="pick('+i+')" class="'+(v===d?'on ':'')+(v.pitch>396.001?'bad':'')+'">'+v.n+'개<small>'+v.w.toFixed(3)+' mm</small><small>'+(v.pitch>396.001?'간격 초과':'간격 이내')+'</small></button>').join('')
+ $('all').innerHTML=data.map((v,i)=>'<button onclick="pick('+i+')" class="'+(v===d?'on ':'')+(v.pitch>396.001?'bad':'')+'">'+v.n+'개<small>'+v.w.toFixed(3)+' mm</small><small>'+(v.n<=4?'제작 불가':v.pitch>396.001?'간격 초과':'간격 이내')+'</small></button>').join('')
 }
 setWidth(1220)
 </script></html>
