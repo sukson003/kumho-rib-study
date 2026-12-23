@@ -220,7 +220,7 @@ function render(){
  draw('alt',chosen);
  const d=chosen,delta=kg(base)-kg(d),dw=d.w-base.w;
  const change=(dw>0?'+':dw<0?'−':'')+Math.abs(dw).toFixed(2);
- $('verdict').innerHTML='<strong>기존 9개 대비</strong>　무게 감소 <b>'+delta.toFixed(1)+' kg</b>　/　최대 휨 <b>'+change+' mm</b>'+(d.n<5?'　/　<span class="note">작업불가(온장 사이즈 초과)</span>':'');
+ $('verdict').innerHTML='무게 감소 <b>'+delta.toFixed(1)+' kg</b>　/　최대 휨　기존 9개 대비 <b>'+change+' mm</b>'+(d.n<5?'　/　<span class="note">작업불가(온장 사이즈 초과)</span>':'');
  $('all').innerHTML=data.map((v,i)=>'<button onclick="pick('+i+')" class="'+(v===d?'on ':'')+(v.n<5?'bad':'')+'">'+v.n+'개<small>'+v.w.toFixed(2)+' mm</small><small>'+(v.n<5?'작업불가<wbr><span>(온장 사이즈 초과)</span>':workLabel(v.n))+'</small></button>').join('')
 }
 setWidth(1220)
