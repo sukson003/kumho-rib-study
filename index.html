@@ -188,7 +188,7 @@ layerEdge(c,p(0,40),p(40,40),0,9,['#644735','#33241d','#503728','#2d211b','#4630
 for(let i=39;i>=0;i--)for(let j=0;j<40;j++){
 c.beginPath();c.moveTo(...p(i,j));c.lineTo(...p(i+1,j));c.lineTo(...p(i+1,j+1));c.lineTo(...p(i,j+1));c.closePath();c.fillStyle=c.strokeStyle=color(paintValue((F[i][j]+F[i+1][j+1])/2,d.q));c.lineWidth=.85;c.fill();c.stroke()}
 c.strokeStyle='#102b4966';c.lineWidth=.7;for(let i=0;i<=40;i+=5)for(let flip of [0,1]){c.beginPath();for(let j=0;j<=40;j++)c.lineTo(...(flip?p(j,i):p(i,j)));c.stroke()}
-arrowField(c,p,d.q);c.beginPath();c.arc(...p(20,20),4,0,pi*2);c.fillStyle='white';c.fill();c.strokeStyle='#172f33';c.stroke();c.fillStyle='#d7e0e1';c.font='bold 17px Pretendard,sans-serif';c.fillText(clearX+' × '+Number(b.toFixed(1))+' mm  ·  4T (두께 확대)',330,255)}
+arrowField(c,p,d.q);c.beginPath();c.arc(...p(20,20),4,0,pi*2);c.fillStyle='white';c.fill();c.strokeStyle='#172f33';c.stroke();c.fillStyle='#d7e0e1';c.font='bold 17px Pretendard,sans-serif';c.fillText(clearX+' × '+Number(b.toFixed(1))+' mm  ·  4T',330,255)}
 
 function arrowField(c,p,q){
  for(let i of [10,30])for(let j of [9,20,31]){
