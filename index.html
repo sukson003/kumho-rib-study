@@ -172,7 +172,7 @@ function layerEdge(c,a,b,dx,dy,tones){
  const vx=b[0]-a[0],vy=b[1]-a[1],f=(dx*vx+dy*vy)/(vx*vx+vy*vy);
  let g=c.createLinearGradient(a[0],a[1],a[0]+dx-f*vx,a[1]+dy-f*vy);
  for(let i=0;i<tones.length;i++){g.addColorStop(i/tones.length,tones[i]);g.addColorStop((i+1)/tones.length,tones[i])}
- c.fillStyle=g;c.fill();c.lineWidth=1.2;c.strokeStyle='#745336';c.stroke();c.restore()
+ c.fillStyle=g;c.fill();c.lineWidth=1.2;c.strokeStyle=dx===0?'#271d18':'#745336';c.stroke();c.restore()
 }
 function draw(id,d){
 let {n,pitch,b,F,w}=d;
@@ -183,8 +183,8 @@ let regions=[d.mid];
 prepareWall(id,d,regions);addLoads(id,d);
 c.clearRect(0,0,500,278);let p=(i,j)=>[330+(j/40-.5)*b*Math.min(.4,208/b)+(i/40-.5)*clearX*.30,131-(i/40-.5)*clearX*.40+(j/40-.5)*b*Math.min(.08,42/b)+F[i][j]*78];
 // The plywood thickness is exaggerated in the detail view only.
-layerEdge(c,p(0,0),p(0,40),0,22,['#ffe5b6','#96633d','#dfad70','#90542d','#e7bb80']);
-layerEdge(c,p(0,40),p(40,40),0,22,['#bf8a55','#643d24','#a16a3a','#59351e','#b57e49']);
+layerEdge(c,p(0,0),p(0,40),0,9,['#916d50','#503929','#755239','#402d21','#684835']);
+layerEdge(c,p(0,40),p(40,40),0,9,['#644735','#33241d','#503728','#2d211b','#463023']);
 for(let i=39;i>=0;i--)for(let j=0;j<40;j++){
 c.beginPath();c.moveTo(...p(i,j));c.lineTo(...p(i+1,j));c.lineTo(...p(i+1,j+1));c.lineTo(...p(i,j+1));c.closePath();c.fillStyle=c.strokeStyle=color(paintValue((F[i][j]+F[i+1][j+1])/2,d.q));c.lineWidth=.85;c.fill();c.stroke()}
 c.strokeStyle='#102b4966';c.lineWidth=.7;for(let i=0;i<=40;i+=5)for(let flip of [0,1]){c.beginPath();for(let j=0;j<=40;j++)c.lineTo(...(flip?p(j,i):p(i,j)));c.stroke()}
